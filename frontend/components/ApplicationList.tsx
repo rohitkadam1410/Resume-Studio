@@ -102,7 +102,7 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
     const handleTailor = (app: Application) => {
         if (app.job_description) {
             localStorage.setItem('tailor_jd', app.job_description);
-            router.push('/tailor');
+            router.push('/');
         } else {
             alert("No Job Description available for this application.");
         }
