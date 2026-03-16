@@ -27,19 +27,6 @@ class Edit(BaseModel):
     action: str
     rationale: str
 
-class RoleAnalysis(BaseModel):
-    identity: str
-    keywords: List[str]
-    seniority_signals: List[str]
-    industry_context: str
-    geographic_expectations: str
-
-class ResumeDiagnosis(BaseModel):
-    strong_matches: List[str]
-    gaps: List[str]
-    misalignments: List[str]
-    ats_risks: List[str]
-
 class SectionAnalysis(BaseModel):
     section_name: str
     section_type: str = "Other"
@@ -48,12 +35,47 @@ class SectionAnalysis(BaseModel):
     suggestions: List[str]
     edits: List[Edit]
 
+class JobUnderstanding(BaseModel):
+    company_needs: str
+    core_responsibilities: List[str]
+    key_technical_skills: List[str]
+    leadership_expectations: List[str]
+    hidden_signals: List[str]
+
+class CandidateFit(BaseModel):
+    strong_alignment: List[str]
+    moderate_alignment: List[str]
+    potential_gaps: List[str]
+    is_competitive: bool
+    fit_percentage: str
+
+class RecruiterPitch(BaseModel):
+    linkedin_pitch: str
+    elevator_pitch: str
+
+class InterviewPrep(BaseModel):
+    technical_questions: List[str]
+    system_design_questions: List[str]
+    behavioral_questions: List[str]
+
+class FinalVerdict(BaseModel):
+    overall_competitiveness: str
+    major_strengths: List[str]
+    biggest_improvement_needed: str
+
 class AnalysisResult(BaseModel):
-    role_analysis: RoleAnalysis
-    diagnosis: ResumeDiagnosis
-    proposed_title: str
+    job_understanding: JobUnderstanding
+    candidate_fit: CandidateFit
     proposed_summary: str
     sections: List[SectionAnalysis]
+    skills_improvements: List[str]
+    ats_keywords: List[str]
+    structure_suggestions: List[str]
+    cover_letter: str
+    recruiter_pitch: RecruiterPitch
+    interview_prep: InterviewPrep
+    final_verdict: FinalVerdict
+    
     initial_score: int = 0
     projected_score: int = 0
     company_name: str = "Unknown Company"

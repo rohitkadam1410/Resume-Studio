@@ -26,7 +26,9 @@ export default function TailorPage() {
         jdMode, setJdMode,
         jdUrl, setJdUrl, isFetchingJd,
         sections, setSections,
-        roleAnalysis, diagnosis, proposedTitle, proposedSummary,
+        jobUnderstanding, candidateFit, proposedSummary,
+        skillsImprovements, atsKeywords, structureSuggestions,
+        coverLetter, recruiterPitch, interviewPrep, finalVerdict,
         initialScore, projectedScore,
         companyName, setCompanyName,
         jobRole, setJobRole,
@@ -133,10 +135,16 @@ export default function TailorPage() {
                             {sections && !savedResumeId && (
                                 <AnalysisReview
                                     sections={sections}
-                                    roleAnalysis={roleAnalysis}
-                                    diagnosis={diagnosis}
-                                    proposedTitle={proposedTitle}
+                                    jobUnderstanding={jobUnderstanding}
+                                    candidateFit={candidateFit}
                                     proposedSummary={proposedSummary}
+                                    skillsImprovements={skillsImprovements}
+                                    atsKeywords={atsKeywords}
+                                    structureSuggestions={structureSuggestions}
+                                    coverLetter={coverLetter}
+                                    recruiterPitch={recruiterPitch}
+                                    interviewPrep={interviewPrep}
+                                    finalVerdict={finalVerdict}
                                     isAuthenticated={isAuthenticated}
                                     isSaving={isSaving}
                                     onSaveClick={() => setShowSaveModal(true)}

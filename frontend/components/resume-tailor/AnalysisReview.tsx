@@ -1,12 +1,25 @@
 import React, { useState } from 'react';
-import { SectionAnalysis, RoleAnalysis, ResumeDiagnosis } from '../../types';
+import { 
+    SectionAnalysis, 
+    JobUnderstanding, 
+    CandidateFit, 
+    RecruiterPitch, 
+    InterviewPrep, 
+    FinalVerdict 
+} from '../../types';
 
 interface AnalysisReviewProps {
-    roleAnalysis?: RoleAnalysis;
-    diagnosis?: ResumeDiagnosis;
-    proposedTitle?: string;
+    jobUnderstanding?: JobUnderstanding;
+    candidateFit?: CandidateFit;
     proposedSummary?: string;
     sections: SectionAnalysis[];
+    skillsImprovements?: string[];
+    atsKeywords?: string[];
+    structureSuggestions?: string[];
+    coverLetter?: string;
+    recruiterPitch?: RecruiterPitch;
+    interviewPrep?: InterviewPrep;
+    finalVerdict?: FinalVerdict;
     isAuthenticated: boolean;
     isSaving: boolean;
     onSaveClick: () => void;
@@ -15,8 +28,10 @@ interface AnalysisReviewProps {
 }
 
 export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
-    roleAnalysis, diagnosis, proposedTitle, proposedSummary,
-    sections, isAuthenticated, isSaving, onSaveClick,
+    jobUnderstanding, candidateFit, proposedSummary, sections,
+    skillsImprovements, atsKeywords, structureSuggestions,
+    coverLetter, recruiterPitch, interviewPrep, finalVerdict,
+    isAuthenticated, isSaving, onSaveClick,
     onUpdateSuggestion, onSuggestionStatus
 }) => {
     const [step, setStep] = useState<'analysis' | 'improvements'>('analysis');
@@ -32,78 +47,83 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                     <span className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold mr-3">3</span>
                     <label className="text-lg font-semibold text-slate-800">Review Analysis</label>
                 </div>
-                <p className="text-slate-600">Review the AI&apos;s analysis for each section and identify the key gaps.</p>
+                <p className="text-slate-600">Review the AI&apos;s comprehensive analysis of your fit for this role.</p>
 
-                {/* Role Analysis Card */}
-                {roleAnalysis && (
-                    <div className="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 shadow-sm mb-6">
-                        <h3 className="text-xl font-bold text-indigo-800 mb-4 border-b border-indigo-200 pb-2">Step 1: Role & Recruiter Analysis</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-1">Core Role Identity</p>
-                                <p className="text-slate-700 font-medium">{roleAnalysis.identity}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-1">Seniority Signals</p>
-                                <div className="flex flex-wrap gap-2">
-                                    {roleAnalysis.seniority_signals.map((signal, i) => (
-                                        <span key={i} className="px-2 py-1 bg-indigo-100 text-indigo-700 text-xs rounded-md border border-indigo-200">{signal}</span>
-                                    ))}
-                                </div>
-                            </div>
-                            <div className="md:col-span-2">
-                                <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-1">Top ATS Keyword Clusters</p>
-                                <div className="flex flex-wrap gap-2">
-                                    {roleAnalysis.keywords.map((kw, i) => (
-                                        <span key={i} className="px-2 py-1 bg-white text-slate-700 text-sm rounded-md border border-indigo-100 shadow-sm">{kw}</span>
-                                    ))}
-                                </div>
-                            </div>
-                            <div>
-                                <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-1">Industry Context</p>
-                                <p className="text-slate-600 text-sm">{roleAnalysis.industry_context}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-1">Geographic Context</p>
-                                <p className="text-slate-600 text-sm">{roleAnalysis.geographic_expectations}</p>
-                            </div>
-                        </div>
-                    </div>
-                )}
-
-                {/* Diagnosis Card */}
-                {diagnosis && (
+                {/* Section 1: Job Understanding */}
+                {jobUnderstanding && (
                     <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
-                        <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Step 2: Resume Diagnosis</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">1. Job Understanding</h3>
+                        <div className="space-y-4">
+                            <div>
+                                <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Company Needs</p>
+                                <p className="text-slate-700">{jobUnderstanding.company_needs}</p>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Core Responsibilities</p>
+                                    <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+                                        {jobUnderstanding.core_responsibilities.map((r, i) => <li key={i}>{r}</li>)}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Key Technical Skills</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {jobUnderstanding.key_technical_skills.map((s, i) => (
+                                            <span key={i} className="px-2 py-1 bg-indigo-50 text-indigo-700 text-xs rounded-md border border-indigo-100">{s}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div>
+                                    <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Leadership Expectations</p>
+                                    <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+                                        {jobUnderstanding.leadership_expectations.map((l, i) => <li key={i}>{l}</li>)}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Hidden Signals</p>
+                                    <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+                                        {jobUnderstanding.hidden_signals.map((h, i) => <li key={i}>{h}</li>)}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Section 2: Candidate Fit Assessment */}
+                {candidateFit && (
+                    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
+                        <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-2">
+                            <h3 className="text-xl font-bold text-slate-800">2. Candidate Fit Assessment</h3>
+                            <div className="flex items-center space-x-3">
+                                <span className={`px-3 py-1 rounded-full text-sm font-bold ${candidateFit.is_competitive ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}>
+                                    {candidateFit.is_competitive ? 'Competitive' : 'Needs Work'}
+                                </span>
+                                <span className="text-xl font-extrabold text-indigo-600">{candidateFit.fit_percentage}</span>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div className="bg-green-50 p-4 rounded-xl border border-green-100">
-                                <h4 className="flex items-center text-green-700 font-bold mb-3">
-                                    <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                    Strong Matches
-                                </h4>
+                                <h4 className="text-green-700 font-bold mb-3">Strong Alignment</h4>
                                 <ul className="space-y-1">
-                                    {diagnosis.strong_matches.map((item, i) => (
-                                        <li key={i} className="flex items-start text-sm text-slate-700">
-                                            <span className="mr-2 text-green-500">•</span> {item}
-                                        </li>
+                                    {candidateFit.strong_alignment.map((item, i) => (
+                                        <li key={i} className="flex items-start text-sm text-slate-700"><span className="mr-2 text-green-500">•</span>{item}</li>
                                     ))}
                                 </ul>
                             </div>
-                            <div className="bg-red-50 p-4 rounded-xl border border-red-100">
-                                <h4 className="flex items-center text-red-700 font-bold mb-3">
-                                    <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-                                    Critical Gaps & Risks
-                                </h4>
+                            <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                                <h4 className="text-blue-700 font-bold mb-3">Moderate Alignment</h4>
                                 <ul className="space-y-1">
-                                    {diagnosis.gaps.map((item, i) => (
-                                        <li key={i} className="flex items-start text-sm text-slate-700">
-                                            <span className="mr-2 text-red-500">•</span> {item}
-                                        </li>
+                                    {candidateFit.moderate_alignment.map((item, i) => (
+                                        <li key={i} className="flex items-start text-sm text-slate-700"><span className="mr-2 text-blue-500">•</span>{item}</li>
                                     ))}
-                                    {diagnosis.ats_risks.map((item, i) => (
-                                        <li key={`risk-${i}`} className="flex items-start text-sm text-slate-700">
-                                            <span className="mr-2 text-orange-500">⚠</span> {item}
-                                        </li>
+                                </ul>
+                            </div>
+                            <div className="bg-orange-50 p-4 rounded-xl border border-orange-100">
+                                <h4 className="text-orange-700 font-bold mb-3">Potential Gaps</h4>
+                                <ul className="space-y-1">
+                                    {candidateFit.potential_gaps.map((item, i) => (
+                                        <li key={i} className="flex items-start text-sm text-slate-700"><span className="mr-2 text-orange-500">•</span>{item}</li>
                                     ))}
                                 </ul>
                             </div>
@@ -111,44 +131,45 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                     </div>
                 )}
 
-                <div className="space-y-8">
-                    {sections.map((section, sectionIdx) => (
-                        <div key={sectionIdx} className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm">
-                            <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2">{section.section_name}</h3>
-
-                            {/* Gaps */}
-                            {section.gaps && section.gaps.length > 0 ? (
-                                <div className="mb-4 bg-orange-50 p-4 rounded-xl border border-orange-100">
-                                    <h4 className="text-sm font-bold uppercase text-orange-600 tracking-wide mb-2 flex items-center">
-                                        <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-                                        Identified Gaps
-                                    </h4>
-                                    <ul className="list-disc list-inside space-y-1 text-sm text-slate-700">
-                                        {section.gaps.map((gap, i) => (
-                                            <li key={i}>{gap}</li>
-                                        ))}
-                                    </ul>
+                {/* Section 6 & 7: Recruiter Pitch & Interview Prep (Moved to Analysis view for logical flow) */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {recruiterPitch && (
+                        <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-100 shadow-sm">
+                            <h3 className="text-xl font-bold text-indigo-900 mb-4 border-b border-indigo-200 pb-2">Recruiter Pitch</h3>
+                            <div className="space-y-4">
+                                <div>
+                                    <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-1">LinkedIn Pitch (1-2 sentences)</p>
+                                    <p className="text-slate-700 text-sm italic border-l-2 border-indigo-300 pl-3 py-1">{recruiterPitch.linkedin_pitch}</p>
                                 </div>
-                            ) : (
-                                <p className="text-slate-500 italic text-sm mb-4">No specific gaps identified for this section.</p>
-                            )}
-
-                            {/* Strategic Advice (Suggestions) */}
-                            {section.suggestions && section.suggestions.length > 0 && (
-                                <div className="mb-0 bg-blue-50 p-4 rounded-xl border border-blue-100">
-                                    <h4 className="text-sm font-bold uppercase text-blue-600 tracking-wide mb-2 flex items-center">
-                                        <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                        Strategic Advice
-                                    </h4>
-                                    <ul className="list-disc list-inside space-y-1 text-sm text-slate-700">
-                                        {section.suggestions.map((suggestion, i) => (
-                                            <li key={i}>{suggestion}</li>
-                                        ))}
-                                    </ul>
+                                <div>
+                                    <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-1">Elevator Pitch (30s)</p>
+                                    <p className="text-slate-700 text-sm italic border-l-2 border-indigo-300 pl-3 py-1">{recruiterPitch.elevator_pitch}</p>
                                 </div>
-                            )}
+                            </div>
                         </div>
-                    ))}
+                    )}
+
+                    {finalVerdict && (
+                        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Final Verdict</h3>
+                            <div className="space-y-4">
+                                <div>
+                                    <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Overall Competitiveness</p>
+                                    <p className="text-slate-700">{finalVerdict.overall_competitiveness}</p>
+                                </div>
+                                <div>
+                                    <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Major Strengths</p>
+                                    <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+                                        {finalVerdict.major_strengths.map((s, i) => <li key={i}>{s}</li>)}
+                                    </ul>
+                                </div>
+                                <div className="bg-red-50 p-3 rounded-lg border border-red-100 mt-2">
+                                    <p className="text-xs font-bold text-red-600 uppercase tracking-wide mb-1">Biggest Improvement Needed</p>
+                                    <p className="text-slate-800 text-sm">{finalVerdict.biggest_improvement_needed}</p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 <div className="flex justify-end pt-4">
@@ -156,7 +177,7 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                         onClick={() => { setStep('improvements'); scrollToTop(); }}
                         className="py-3 px-8 rounded-xl font-bold text-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg transition-all transform hover:-translate-y-0.5"
                     >
-                        Next: View Improvements →
+                        Next: Resume Optimization →
                     </button>
                 </div>
             </div>
@@ -169,7 +190,7 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
             <div className="flex items-center justify-between">
                 <div className="flex items-center">
                     <span className="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold mr-3">4</span>
-                    <label className="text-lg font-semibold text-slate-800">Review & Apply Improvements</label>
+                    <label className="text-lg font-semibold text-slate-800">Resume Optimization & Structural Changes</label>
                 </div>
                 <button
                     onClick={() => { setStep('analysis'); scrollToTop(); }}
@@ -180,42 +201,61 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
             </div>
             <p className="text-slate-600">Review the suggested improvements and edit the content before saving your new resume.</p>
 
-            {/* Proposed Title & Summary Callout */}
-            {(proposedTitle || proposedSummary) && (
+            {/* Proposed Summary */}
+            {proposedSummary && (
                 <div className="bg-gradient-to-r from-slate-800 to-slate-900 p-6 rounded-2xl shadow-lg mb-8 text-white">
-                    <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Target Role Positioning</h3>
-                    {proposedTitle && (
-                        <div className="mb-4">
-                            <p className="text-xs text-slate-400 mb-1">Proposed Professional Title</p>
-                            <p className="text-2xl font-bold text-white tracking-tight">{proposedTitle}</p>
-                        </div>
-                    )}
-                    {proposedSummary && (
-                        <div>
-                            <p className="text-xs text-slate-400 mb-1">Optimized Profil Summary</p>
-                            <p className="text-slate-300 leading-relaxed italic border-l-4 border-indigo-500 pl-4">{proposedSummary}</p>
-                        </div>
-                    )}
+                    <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Optimized Professional Summary</h3>
+                    <p className="text-slate-200 leading-relaxed italic border-l-4 border-indigo-500 pl-4 text-lg">{proposedSummary}</p>
                 </div>
             )}
 
+            {/* Structure & Skills Suggestions */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                {structureSuggestions && structureSuggestions.length > 0 && (
+                    <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100">
+                        <h3 className="text-md font-bold text-orange-800 mb-3 flex items-center">
+                            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                            Structure Suggestions
+                        </h3>
+                        <ul className="list-disc list-inside text-sm text-slate-700 space-y-2">
+                            {structureSuggestions.map((s, i) => <li key={i}>{s}</li>)}
+                        </ul>
+                    </div>
+                )}
+                
+                <div className="space-y-4">
+                    {skillsImprovements && skillsImprovements.length > 0 && (
+                        <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h3 className="text-sm font-bold text-blue-800 mb-2">Skills to Add / Improve</h3>
+                            <div className="flex flex-wrap gap-2">
+                                {skillsImprovements.map((s, i) => <span key={i} className="px-2 py-1 bg-white text-blue-700 text-xs rounded-md shadow-sm border border-blue-200">{s}</span>)}
+                            </div>
+                        </div>
+                    )}
+                    {atsKeywords && atsKeywords.length > 0 && (
+                        <div className="bg-purple-50 p-4 rounded-xl border border-purple-100">
+                            <h3 className="text-sm font-bold text-purple-800 mb-2">Missing ATS Keywords</h3>
+                            <div className="flex flex-wrap gap-2">
+                                {atsKeywords.map((s, i) => <span key={i} className="px-2 py-1 bg-white text-purple-700 text-xs rounded-md shadow-sm border border-purple-200">{s}</span>)}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </div>
 
+            {/* Experience Modifications / Interactive DOCX Auto Edit Blocks */}
+            <h3 className="text-xl font-bold text-slate-800 mt-10 mb-6 border-b border-slate-200 pb-2">Experience & Project Bullet Improvements</h3>
             <div className="space-y-8">
                 {sections.map((section, sectionIdx) => (
                     <div key={sectionIdx} className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm">
-                        <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2">{section.section_name}</h3>
+                        <h3 className="text-xl font-bold text-slate-800 mb-4 pb-2">{section.section_name}</h3>
 
                         {/* Gaps ONLY */}
                         {section.gaps && section.gaps.length > 0 && (
-                            <div className="mb-6 bg-orange-50 p-4 rounded-xl border border-orange-100 opacity-70">
-                                <h4 className="text-sm font-bold uppercase text-orange-600 tracking-wide mb-2 flex items-center">
-                                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-                                    Identified Gaps (Reference)
-                                </h4>
-                                <ul className="list-disc list-inside space-y-1 text-sm text-slate-700">
-                                    {section.gaps.map((gap, i) => (
-                                        <li key={i}>{gap}</li>
-                                    ))}
+                            <div className="mb-4 bg-orange-50 p-4 rounded-xl border border-orange-100 opacity-80">
+                                <h4 className="text-xs font-bold uppercase text-orange-600 tracking-wide mb-2">Identified Gaps (Reference)</h4>
+                                <ul className="list-disc list-inside space-y-1 text-xs text-slate-700">
+                                    {section.gaps.map((gap, i) => <li key={i}>{gap}</li>)}
                                 </ul>
                             </div>
                         )}
@@ -223,14 +263,9 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                         {/* Suggestions */}
                         {section.suggestions && section.suggestions.length > 0 && (
                             <div className="mb-6 bg-blue-50 p-4 rounded-xl border border-blue-100">
-                                <h4 className="text-sm font-bold uppercase text-blue-600 tracking-wide mb-2 flex items-center">
-                                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                    Strategic Advice
-                                </h4>
-                                <ul className="list-disc list-inside space-y-1 text-sm text-slate-700">
-                                    {section.suggestions.map((suggestion, i) => (
-                                        <li key={i}>{suggestion}</li>
-                                    ))}
+                                <h4 className="text-xs font-bold uppercase text-blue-600 tracking-wide mb-2">Strategic Advice</h4>
+                                <ul className="list-disc list-inside space-y-1 text-xs text-slate-700">
+                                    {section.suggestions.map((suggestion, i) => <li key={i}>{suggestion}</li>)}
                                 </ul>
                             </div>
                         )}
@@ -314,17 +349,20 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                                     }
 
                                     elements.push(
-                                        <span key={`edit-${edit.origIdx}`} className="mx-1 inline-block align-top">
-                                            <span className="line-through decoration-red-400 decoration-2 opacity-60 text-slate-500 mr-1 bg-red-50/50 px-1 rounded">
+                                        <span key={`edit-${edit.origIdx}`} className="mx-1 inline-block align-top group relative">
+                                            <span className="line-through decoration-red-400 decoration-2 opacity-60 text-slate-500 mr-1 bg-red-50/50 px-1 rounded cursor-help" title={edit.rationale}>
                                                 {edit.target_text}
                                             </span>
                                             <textarea
-                                                className="inline-block min-w-[300px] w-full max-w-full p-2 bg-green-50 border border-green-200 text-green-800 rounded text-sm mt-1 focus:ring-2 focus:ring-green-500/20 outline-none resize-y"
+                                                className="inline-block min-w-[300px] w-full max-w-full p-2 bg-green-50 border border-green-200 text-green-900 rounded text-sm mt-1 focus:ring-2 focus:ring-green-500/20 outline-none resize-y shadow-inner"
                                                 rows={Math.max(2, Math.ceil(edit.new_content.length / 60))}
                                                 value={edit.new_content}
                                                 onChange={(e) => onUpdateSuggestion(sectionIdx, edit.origIdx, e.target.value)}
                                                 onClick={(e) => e.stopPropagation()}
                                             />
+                                            <div className="absolute opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-xs p-2 rounded -top-8 left-0 shadow-lg pointer-events-none w-max max-w-xs z-10">
+                                                {edit.rationale}
+                                            </div>
                                         </span>
                                     );
                                     lastIndex = edit.pos + edit.target_text.length;
@@ -341,23 +379,60 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                 ))}
             </div>
 
+            {/* Extras: Cover Letter & Interview Prep */}
+            <div className="grid grid-cols-1 gap-8 mt-10">
+                {coverLetter && (
+                    <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm relative group overflow-hidden">
+                        <div className="absolute top-0 left-0 w-2 h-full bg-slate-800"></div>
+                        <h3 className="text-xl font-bold text-slate-800 mb-4 ml-2">Role-Specific Cover Letter</h3>
+                        <p className="text-slate-700 whitespace-pre-wrap font-serif leading-relaxed px-4">{coverLetter}</p>
+                    </div>
+                )}
+                
+                {interviewPrep && (
+                    <div className="bg-gradient-to-br from-indigo-50 to-blue-50 p-6 rounded-2xl border border-indigo-100 shadow-sm">
+                        <h3 className="text-xl font-bold text-indigo-900 mb-6">Interview Preparation</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="bg-white p-4 rounded-xl shadow-sm border border-indigo-50">
+                                <h4 className="text-sm font-bold uppercase text-indigo-600 mb-3 border-b pb-2">Technical</h4>
+                                <ul className="list-decimal list-inside text-sm text-slate-700 space-y-2">
+                                    {interviewPrep.technical_questions.map((q, i) => <li key={i}>{q}</li>)}
+                                </ul>
+                            </div>
+                            <div className="bg-white p-4 rounded-xl shadow-sm border border-indigo-50">
+                                <h4 className="text-sm font-bold uppercase text-indigo-600 mb-3 border-b pb-2">System Design</h4>
+                                <ul className="list-decimal list-inside text-sm text-slate-700 space-y-2">
+                                    {interviewPrep.system_design_questions.map((q, i) => <li key={i}>{q}</li>)}
+                                </ul>
+                            </div>
+                            <div className="bg-white p-4 rounded-xl shadow-sm border border-indigo-50">
+                                <h4 className="text-sm font-bold uppercase text-indigo-600 mb-3 border-b pb-2">Behavioral</h4>
+                                <ul className="list-decimal list-inside text-sm text-slate-700 space-y-2">
+                                    {interviewPrep.behavioral_questions.map((q, i) => <li key={i}>{q}</li>)}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+
             <div className="flex gap-4 pt-6">
                 <button
                     onClick={() => { setStep('analysis'); scrollToTop(); }}
-                    className="flex-1 py-4 px-6 rounded-xl font-bold text-lg border-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition-all"
+                    className="flex-1 py-4 px-6 rounded-xl font-bold text-lg border-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition-all font-sans"
                 >
                     ← Back to Analysis
                 </button>
                 <button
                     onClick={onSaveClick}
                     disabled={isSaving}
-                    className={`flex-[2] py-4 px-6 rounded-xl font-bold text-lg shadow-lg transition-all transform duration-200
+                    className={`flex-[2] py-4 px-6 rounded-xl font-bold text-lg shadow-lg transition-all transform duration-200 font-sans
                 ${isSaving
                             ? 'bg-slate-100 text-slate-400 cursor-not-allowed shadow-none'
                             : 'bg-green-600 hover:bg-green-700 text-white hover:shadow-green-500/30 hover:-translate-y-0.5 active:translate-y-0'
                         }`}
                 >
-                    {isSaving ? 'Saving...' : (isAuthenticated ? 'Save to Tracker & View' : 'Login to Save')}
+                    {isSaving ? 'Saving...' : (isAuthenticated ? 'Save to Tracker & Download DOCX' : 'Login to Save')}
                 </button>
             </div>
         </div>

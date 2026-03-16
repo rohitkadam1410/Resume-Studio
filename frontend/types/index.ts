@@ -43,27 +43,52 @@ export interface JdResponse {
     role?: string;
 }
 
-export interface RoleAnalysis {
-    identity: string;
-    keywords: string[];
-    seniority_signals: string[];
-    industry_context: string;
-    geographic_expectations: string;
+export interface JobUnderstanding {
+    company_needs: string;
+    core_responsibilities: string[];
+    key_technical_skills: string[];
+    leadership_expectations: string[];
+    hidden_signals: string[];
 }
 
-export interface ResumeDiagnosis {
-    strong_matches: string[];
-    gaps: string[];
-    misalignments: string[];
-    ats_risks: string[];
+export interface CandidateFit {
+    strong_alignment: string[];
+    moderate_alignment: string[];
+    potential_gaps: string[];
+    is_competitive: boolean;
+    fit_percentage: string;
+}
+
+export interface RecruiterPitch {
+    linkedin_pitch: string;
+    elevator_pitch: string;
+}
+
+export interface InterviewPrep {
+    technical_questions: string[];
+    system_design_questions: string[];
+    behavioral_questions: string[];
+}
+
+export interface FinalVerdict {
+    overall_competitiveness: string;
+    major_strengths: string[];
+    biggest_improvement_needed: string;
 }
 
 export interface AnalyzeResponse {
-    role_analysis?: RoleAnalysis;
-    diagnosis?: ResumeDiagnosis;
-    proposed_title?: string;
+    job_understanding?: JobUnderstanding;
+    candidate_fit?: CandidateFit;
     proposed_summary?: string;
     sections?: SectionAnalysis[];
+    skills_improvements?: string[];
+    ats_keywords?: string[];
+    structure_suggestions?: string[];
+    cover_letter?: string;
+    recruiter_pitch?: RecruiterPitch;
+    interview_prep?: InterviewPrep;
+    final_verdict?: FinalVerdict;
+    
     filename: string;
     initial_score?: number;
     projected_score?: number;

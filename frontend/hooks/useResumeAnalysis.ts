@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '../services/api';
-import { SectionAnalysis, ToastState, RoleAnalysis, ResumeDiagnosis } from '../types';
+import { SectionAnalysis, ToastState, JobUnderstanding, CandidateFit, RecruiterPitch, InterviewPrep, FinalVerdict } from '../types';
 
 const TEMP_STATE_KEY = 'tailor_temp_state';
 
@@ -30,10 +30,16 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
     const [projectedScore, setProjectedScore] = useState(0);
 
     // New Analysis Data
-    const [roleAnalysis, setRoleAnalysis] = useState<RoleAnalysis | undefined>(undefined);
-    const [diagnosis, setDiagnosis] = useState<ResumeDiagnosis | undefined>(undefined);
-    const [proposedTitle, setProposedTitle] = useState<string | undefined>(undefined);
+    const [jobUnderstanding, setJobUnderstanding] = useState<JobUnderstanding | undefined>(undefined);
+    const [candidateFit, setCandidateFit] = useState<CandidateFit | undefined>(undefined);
     const [proposedSummary, setProposedSummary] = useState<string | undefined>(undefined);
+    const [skillsImprovements, setSkillsImprovements] = useState<string[] | undefined>(undefined);
+    const [atsKeywords, setAtsKeywords] = useState<string[] | undefined>(undefined);
+    const [structureSuggestions, setStructureSuggestions] = useState<string[] | undefined>(undefined);
+    const [coverLetter, setCoverLetter] = useState<string | undefined>(undefined);
+    const [recruiterPitch, setRecruiterPitch] = useState<RecruiterPitch | undefined>(undefined);
+    const [interviewPrep, setInterviewPrep] = useState<InterviewPrep | undefined>(undefined);
+    const [finalVerdict, setFinalVerdict] = useState<FinalVerdict | undefined>(undefined);
 
     // Job Metadata State
     const [companyName, setCompanyName] = useState('');
@@ -115,10 +121,16 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
         setStatus('Uploading and Analyzing...');
         setDownloadUrl('');
         setSections(null);
-        setRoleAnalysis(undefined);
-        setDiagnosis(undefined);
-        setProposedTitle(undefined);
+        setJobUnderstanding(undefined);
+        setCandidateFit(undefined);
         setProposedSummary(undefined);
+        setSkillsImprovements(undefined);
+        setAtsKeywords(undefined);
+        setStructureSuggestions(undefined);
+        setCoverLetter(undefined);
+        setRecruiterPitch(undefined);
+        setInterviewPrep(undefined);
+        setFinalVerdict(undefined);
 
         try {
             const token = localStorage.getItem('auth_token');
@@ -135,10 +147,16 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 setProjectedScore(data.projected_score || 0);
 
                 // Set new fields
-                setRoleAnalysis(data.role_analysis);
-                setDiagnosis(data.diagnosis);
-                setProposedTitle(data.proposed_title);
+                setJobUnderstanding(data.job_understanding);
+                setCandidateFit(data.candidate_fit);
                 setProposedSummary(data.proposed_summary);
+                setSkillsImprovements(data.skills_improvements);
+                setAtsKeywords(data.ats_keywords);
+                setStructureSuggestions(data.structure_suggestions);
+                setCoverLetter(data.cover_letter);
+                setRecruiterPitch(data.recruiter_pitch);
+                setInterviewPrep(data.interview_prep);
+                setFinalVerdict(data.final_verdict);
 
                 if (data.company_name && data.company_name !== "Unknown Company") {
                     if (!companyName || companyName === "Unknown Company") setCompanyName(data.company_name);
@@ -287,7 +305,9 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
         jdMode, setJdMode,
         jdUrl, setJdUrl, isFetchingJd,
         sections, setSections,
-        roleAnalysis, diagnosis, proposedTitle, proposedSummary,
+        jobUnderstanding, candidateFit, proposedSummary,
+        skillsImprovements, atsKeywords, structureSuggestions,
+        coverLetter, recruiterPitch, interviewPrep, finalVerdict,
         uploadedFilename,
         initialScore, projectedScore,
         companyName, setCompanyName,
