@@ -30,7 +30,7 @@ export default function TailorPage() {
         jobUnderstanding, candidateFit, proposedSummary,
         skillsImprovements, atsKeywords, structureSuggestions,
         coverLetter, setCoverLetter, recruiterPitch, interviewPrep, finalVerdict,
-        isGeneratingCover, handleGenerateCoverLetter,
+        isGeneratingCover, handleGenerateCoverLetter, coverUsedProfile,
         applicationId, isMarkedApplied, handleMarkApplied,
         initialScore, projectedScore,
         companyName, setCompanyName,
@@ -154,6 +154,7 @@ export default function TailorPage() {
                                     setCoverLetter={setCoverLetter}
                                     isGeneratingCover={isGeneratingCover}
                                     onGenerateCoverLetter={handleGenerateCoverLetter}
+                                    coverUsedProfile={coverUsedProfile}
                                     recruiterPitch={recruiterPitch}
                                     interviewPrep={interviewPrep}
                                     finalVerdict={finalVerdict}

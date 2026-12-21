@@ -33,6 +33,33 @@ export interface ResumeSaveData {
     cover_letter?: string;
 }
 
+export interface ProfilePosition { company: string; title: string; location?: string; start?: string; end?: string; description?: string; }
+export interface ProfileEducation { school: string; degree?: string; start?: string; end?: string; notes?: string; activities?: string; }
+export interface ProfileProject { title: string; description?: string; url?: string; start?: string; end?: string; }
+export interface ProfileCertification { name: string; authority?: string; date?: string; url?: string; }
+
+export interface MasterProfile {
+    name: string;
+    headline: string;
+    summary: string;
+    location?: string;
+    positions: ProfilePosition[];
+    education: ProfileEducation[];
+    skills: string[];
+    projects: ProfileProject[];
+    certifications: ProfileCertification[];
+    languages?: { name: string; proficiency?: string }[];
+    honors?: { title: string; description?: string; date?: string }[];
+    courses?: string[];
+    source_files?: string[];
+}
+
+export interface ProfileResponse {
+    profile: MasterProfile | null;
+    updated_at?: string;
+    source?: string;
+}
+
 export interface UsageResponse {
     usage_count: number;
     is_unlimited: boolean;

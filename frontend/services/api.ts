@@ -1,4 +1,4 @@
-import { AnalyzeResponse, GenerateResponse, JdResponse, ResumeSaveData, UsageResponse, SectionAnalysis } from '../types';
+import { ProfileResponse, MasterProfile, AnalyzeResponse, GenerateResponse, JdResponse, ResumeSaveData, UsageResponse, SectionAnalysis } from '../types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -86,10 +86,10 @@ export const api = {
         job_role?: string;
         tone?: string;
         extra_instructions?: string;
-    }): Promise<{ cover_letter: string }> => {
+    }, token?: string | null): Promise<{ cover_letter: string; used_profile?: boolean }> => {
         const res = await fetch(`${API_BASE_URL}/api/cover-letter`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: getHeaders(token),
             body: JSON.stringify(data),
         });
         if (!res.ok) throw new Error('Cover letter generation failed');
@@ -115,6 +115,43 @@ export const api = {
             body: JSON.stringify({ cover_letter: coverLetter }),
         });
         if (!res.ok) throw new Error('Cover letter update failed');
+        return res.json();
+    }
+,
+
+    getProfile: async (token: string): Promise<ProfileResponse> => {
+        const res = await fetch(`${API_BASE_URL}/api/profile`, { headers: getHeaders(token) });
+        if (res.status === 401) throw new Error('UNAUTHORIZED');
+        if (!res.ok) throw new Error('Failed to load profile');
+        return res.json();
+    },
+
+    importLinkedIn: async (file: File, token: string): Promise<ProfileResponse> => {
+        const formData = new FormData();
+        formData.append('file', file);
+        const res = await fetch(`${API_BASE_URL}/api/profile/linkedin`, {
+            method: 'POST',
+            headers: getHeaders(token, true),
+            body: formData,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Import failed');
+        return data;
+    },
+
+    saveProfile: async (profile: MasterProfile, token: string): Promise<ProfileResponse> => {
+        const res = await fetch(`${API_BASE_URL}/api/profile`, {
+            method: 'PUT',
+            headers: getHeaders(token),
+            body: JSON.stringify({ profile }),
+        });
+        if (!res.ok) throw new Error('Save failed');
+        return res.json();
+    },
+
+    deleteProfile: async (token: string) => {
+        const res = await fetch(`${API_BASE_URL}/api/profile`, { method: 'DELETE', headers: getHeaders(token) });
+        if (!res.ok) throw new Error('Delete failed');
         return res.json();
     }
 };

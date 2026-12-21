@@ -44,6 +44,7 @@ class CoverLetterRequest(BaseModel):
     job_role: Optional[str] = ""
     tone: Optional[str] = "professional"
     extra_instructions: Optional[str] = ""
+    use_profile: Optional[bool] = True
 
 class CoverLetterUpdate(BaseModel):
     cover_letter: str

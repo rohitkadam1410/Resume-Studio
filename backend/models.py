@@ -64,6 +64,14 @@ class SavedResume(SQLModel, table=True):
     user: Optional[User] = Relationship(back_populates="saved_resumes")
     application: Optional[Application] = Relationship(back_populates="saved_resume")
 
+class MasterProfile(SQLModel, table=True):
+    """The user's full background (imported from LinkedIn), used to ground AI writing."""
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True, unique=True)
+    profile_json: str
+    source: str = Field(default="linkedin_export")
+    updated_at: datetime = Field(default_factory=datetime.now)
+
 class UsageLog(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     ip_address: str = Field(index=True)

@@ -12,6 +12,8 @@ from models import SavedResume, UsageLog, Application, User, TimelineEvent
 from dependencies import get_optional_user, get_current_user
 from schemas import EditsRequest, SaveResumeRequest, CoverLetterRequest
 from cover_letter import generate_cover_letter
+from linkedin_import import profile_to_text
+from routers.profile import get_profile_for
 from pdf_handler import pdf_to_docx
 from tailor import analyze_gaps, generate_tailored_resume
 
@@ -122,7 +124,21 @@ async def analyze_resume(
     }
 
 @router.post("/api/cover-letter")
-async def cover_letter_endpoint(req: CoverLetterRequest):
+async def cover_letter_endpoint(
+    req: CoverLetterRequest,
+    request: Request,
+    session: Session = Depends(get_session),
+):
+    # Logged-in users with an imported LinkedIn profile get letters grounded in
+    # their full background, not just the one resume.
+    profile_text = ""
+    used_profile = False
+    user = await get_optional_user(request, session)
+    if user and req.use_profile:
+        row = await get_profile_for(user.id, session)
+        if row:
+            profile_text = profile_to_text(json.loads(row.profile_json))
+            used_profile = bool(profile_text)
     try:
         letter = await run_in_threadpool(
             generate_cover_letter,
@@ -132,12 +148,13 @@ async def cover_letter_endpoint(req: CoverLetterRequest):
             req.job_role or "",
             req.tone or "professional",
             req.extra_instructions or "",
+            profile_text,
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     if not letter:
         raise HTTPException(status_code=502, detail="Cover letter generation failed. Please try again.")
-    return {"cover_letter": letter}
+    return {"cover_letter": letter, "used_profile": used_profile}
 
 @router.post("/generate")
 async def generate_resume_endpoint(request: EditsRequest):

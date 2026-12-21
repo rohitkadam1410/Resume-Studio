@@ -142,7 +142,7 @@ COVER_LETTER_PROMPT_TEMPLATE = """
 You are an expert career coach writing a cover letter for a student/early-career candidate applying to an internship or entry-level role.
 
 STRICT RULES:
-- Use ONLY experience, projects, skills, and education that appear in the candidate's resume below. Never invent employers, metrics, tools, dates, or achievements.
+- Use ONLY experience, projects, skills, and education that appear in the candidate's resume or LinkedIn profile below. Never invent employers, metrics, tools, dates, or achievements.
 - Be specific to this company and role: reference 2-3 concrete requirements from the job description and map each to real evidence from the resume.
 - Tone: {tone}. Confident, warm, concise. No clichés like "I am writing to express my interest" or "I believe I would be a great fit".
 - Length: 250-350 words, 3-4 short paragraphs.
@@ -159,6 +159,7 @@ JOB DESCRIPTION:
 CANDIDATE RESUME:
 {resume_text}
 
+{profile_section}
 {extra_instructions}
 
 Return ONLY a JSON object: {{"cover_letter": "<full letter text with \\n between paragraphs>"}}

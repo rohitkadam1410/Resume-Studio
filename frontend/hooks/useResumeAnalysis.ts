@@ -41,6 +41,7 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
     const [isGeneratingCover, setIsGeneratingCover] = useState(false);
     const [applicationId, setApplicationId] = useState<number | null>(null);
     const [isMarkedApplied, setIsMarkedApplied] = useState(false);
+    const [coverUsedProfile, setCoverUsedProfile] = useState(false);
     const [recruiterPitch, setRecruiterPitch] = useState<RecruiterPitch | undefined>(undefined);
     const [interviewPrep, setInterviewPrep] = useState<InterviewPrep | undefined>(undefined);
     const [finalVerdict, setFinalVerdict] = useState<FinalVerdict | undefined>(undefined);
@@ -313,8 +314,9 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 job_role: jobRole,
                 tone,
                 extra_instructions: extraInstructions,
-            });
+            }, localStorage.getItem('auth_token'));
             setCoverLetter(data.cover_letter);
+            setCoverUsedProfile(!!data.used_profile);
         } catch (error) {
             console.error('Cover letter error:', error);
             setToast({ message: 'Could not generate the cover letter. Please try again.', type: 'error' });
@@ -362,7 +364,7 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
         jobUnderstanding, candidateFit, proposedSummary,
         skillsImprovements, atsKeywords, structureSuggestions,
         coverLetter, setCoverLetter, recruiterPitch, interviewPrep, finalVerdict,
-        isGeneratingCover, handleGenerateCoverLetter,
+        isGeneratingCover, handleGenerateCoverLetter, coverUsedProfile,
         applicationId, isMarkedApplied, handleMarkApplied,
         uploadedFilename,
         initialScore, projectedScore,

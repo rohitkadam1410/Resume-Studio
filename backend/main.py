@@ -17,7 +17,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from database import init_db
-from routers import auth, applications, resume, survey
+from routers import auth, applications, resume, survey, profile
 import uvicorn
 
 app = FastAPI()
@@ -43,6 +43,7 @@ app.include_router(auth.router)
 app.include_router(applications.router)
 app.include_router(resume.router)
 app.include_router(survey.router)
+app.include_router(profile.router)
 
 @app.on_event("startup")
 def on_startup():

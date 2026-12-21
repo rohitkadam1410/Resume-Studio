@@ -5,6 +5,7 @@ interface CoverLetterEditorProps {
     setCoverLetter: (text: string) => void;
     isGenerating: boolean;
     onRegenerate: (tone: string, extraInstructions: string) => void;
+    usedProfile?: boolean;
 }
 
 const TONES = [
@@ -14,7 +15,7 @@ const TONES = [
 ];
 
 export const CoverLetterEditor: React.FC<CoverLetterEditorProps> = ({
-    coverLetter, setCoverLetter, isGenerating, onRegenerate
+    coverLetter, setCoverLetter, isGenerating, onRegenerate, usedProfile
 }) => {
     const [tone, setTone] = useState('professional');
     const [extra, setExtra] = useState('');
@@ -76,7 +77,11 @@ export const CoverLetterEditor: React.FC<CoverLetterEditorProps> = ({
                     {isGenerating ? 'Writing...' : coverLetter ? 'Regenerate' : 'Generate'}
                 </button>
             </div>
-            <p className="text-xs text-slate-500 mt-2 ml-2">Written only from what&apos;s in your resume. Edit freely; your edits are saved with the application.</p>
+            <p className="text-xs text-slate-500 mt-2 ml-2">
+                {usedProfile
+                    ? <>Written from your resume <span className="font-semibold text-indigo-600">and your LinkedIn profile</span>. Edit freely; your edits are saved with the application.</>
+                    : <>Written only from what&apos;s in your resume. <a href="/profile" className="text-indigo-600 font-semibold hover:underline">Import your LinkedIn profile</a> so regenerated letters can draw on all your experience.</>}
+            </p>
         </div>
     );
 };

@@ -21,6 +21,7 @@ interface AnalysisReviewProps {
     setCoverLetter: (text: string) => void;
     isGeneratingCover: boolean;
     onGenerateCoverLetter: (tone: string, extraInstructions: string) => void;
+    coverUsedProfile?: boolean;
     recruiterPitch?: RecruiterPitch;
     interviewPrep?: InterviewPrep;
     finalVerdict?: FinalVerdict;
@@ -34,7 +35,7 @@ interface AnalysisReviewProps {
 export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
     jobUnderstanding, candidateFit, proposedSummary, sections,
     skillsImprovements, atsKeywords, structureSuggestions,
-    coverLetter, setCoverLetter, isGeneratingCover, onGenerateCoverLetter,
+    coverLetter, setCoverLetter, isGeneratingCover, onGenerateCoverLetter, coverUsedProfile,
     recruiterPitch, interviewPrep, finalVerdict,
     isAuthenticated, isSaving, onSaveClick,
     onUpdateSuggestion, onSuggestionStatus
@@ -391,6 +392,7 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                     setCoverLetter={setCoverLetter}
                     isGenerating={isGeneratingCover}
                     onRegenerate={onGenerateCoverLetter}
+                    usedProfile={coverUsedProfile}
                 />
                 
                 {interviewPrep && (
