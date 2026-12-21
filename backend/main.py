@@ -17,7 +17,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from database import init_db
-from routers import auth, applications, resume, survey, profile
+from routers import auth, applications, resume, survey, profile, email
 import uvicorn
 
 app = FastAPI()
@@ -44,6 +44,7 @@ app.include_router(applications.router)
 app.include_router(resume.router)
 app.include_router(survey.router)
 app.include_router(profile.router)
+app.include_router(email.router)
 
 @app.on_event("startup")
 def on_startup():
@@ -70,6 +71,13 @@ def on_startup():
         id='temp_file_cleanup',
         replace_existing=True
     )
+    # Gmail sync for connected accounts every 4 hours
+    from email_sync import is_configured
+    if is_configured():
+        from routers.email import sync_all_users
+        scheduler.add_job(sync_all_users, 'interval', hours=4, id='email_sync', replace_existing=True)
+        logger.info("Scheduled Gmail sync every 4 hours")
+
     scheduler.start()
     logger.info("Scheduled temp file cleanup every 6 hours")
     

@@ -1,4 +1,4 @@
-import { TrackerApplication, ProfileResponse, MasterProfile, AnalyzeResponse, GenerateResponse, JdResponse, ResumeSaveData, UsageResponse, SectionAnalysis } from '../types';
+import { EmailStatus, EmailSyncChange, TrackerApplication, ProfileResponse, MasterProfile, AnalyzeResponse, GenerateResponse, JdResponse, ResumeSaveData, UsageResponse, SectionAnalysis } from '../types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -122,6 +122,32 @@ export const api = {
     getApplication: async (id: number, token: string): Promise<TrackerApplication> => {
         const res = await fetch(`${API_BASE_URL}/applications/${id}`, { headers: getHeaders(token) });
         if (!res.ok) throw new Error('Application not found');
+        return res.json();
+    },
+
+    getEmailStatus: async (token: string): Promise<EmailStatus> => {
+        const res = await fetch(`${API_BASE_URL}/api/email/status`, { headers: getHeaders(token) });
+        if (!res.ok) throw new Error('Failed to load email status');
+        return res.json();
+    },
+
+    connectEmail: async (token: string): Promise<{ auth_url: string }> => {
+        const res = await fetch(`${API_BASE_URL}/api/email/connect`, { headers: getHeaders(token) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Could not start Gmail connection');
+        return data;
+    },
+
+    syncEmail: async (token: string): Promise<{ checked: number; changes: EmailSyncChange[]; last_synced_at: string }> => {
+        const res = await fetch(`${API_BASE_URL}/api/email/sync`, { method: 'POST', headers: getHeaders(token) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Sync failed');
+        return data;
+    },
+
+    disconnectEmail: async (token: string) => {
+        const res = await fetch(`${API_BASE_URL}/api/email/disconnect`, { method: 'POST', headers: getHeaders(token) });
+        if (!res.ok) throw new Error('Disconnect failed');
         return res.json();
     },
 

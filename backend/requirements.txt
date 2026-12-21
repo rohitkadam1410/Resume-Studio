@@ -17,3 +17,4 @@ aiosqlite
 mlflow
 apscheduler
 greenlet
+cryptography

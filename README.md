@@ -7,6 +7,7 @@ Resume Tailor AI is a powerful tool that helps you customize your resume for spe
 - **One-click prepare**: tailored resume + editable cover letter, saved straight into the application tracker
 - **Browser extension** (`extension/`): save any job posting from LinkedIn or career pages to the tracker in one click
 - **LinkedIn import**: upload your LinkedIn data export to build a master profile that cover letters draw on
+- **Gmail sync** (optional, read-only): interview invites, rejections and offers update the tracker automatically (setup: `docs/EMAIL_SYNC_SETUP.md`)
 - **Application Tracker**: every prepared application in one place; mark it applied with one click
 - **Smart Analysis**: Uses OpenAI's GPT-4 to understand both your resume and the job description.
 - **Layout Preservation**: Converts PDF to DOCX for editing and back to PDF, maintaining your professional formatting.

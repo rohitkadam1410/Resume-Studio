@@ -164,3 +164,24 @@ CANDIDATE RESUME:
 
 Return ONLY a JSON object: {{"cover_letter": "<full letter text with \\n between paragraphs>"}}
 """
+
+CLASSIFY_JOB_EMAIL_PROMPT = """
+You read one email from a job seeker's inbox and decide whether it is about one of their job or internship applications.
+
+Categories:
+- "applied": confirmation that an application was received/submitted
+- "interview": invitation to interview, schedule a call, take an assessment/coding test, or next steps toward hiring
+- "rejection": the company is not moving forward
+- "offer": a job/internship offer
+- "other": anything else (newsletters, job alerts/recommendations, marketing, unrelated mail)
+
+Job alert digests and "jobs you may like" emails are "other", not "applied".
+
+Return ONLY JSON:
+{{"category": "applied|interview|rejection|offer|other", "company": "<hiring company name or empty>", "role": "<job title or empty>", "summary": "<one short sentence>"}}
+
+From: {sender}
+Subject: {subject}
+Body:
+{body}
+"""

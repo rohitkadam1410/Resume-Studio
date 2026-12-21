@@ -72,6 +72,24 @@ class MasterProfile(SQLModel, table=True):
     source: str = Field(default="linkedin_export")
     updated_at: datetime = Field(default_factory=datetime.now)
 
+class EmailConnection(SQLModel, table=True):
+    """A user's connected Gmail account (read-only). The refresh token is encrypted."""
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True, unique=True)
+    email_address: str = ""
+    refresh_token_encrypted: str
+    last_synced_at: Optional[datetime] = None
+    created_at: datetime = Field(default_factory=datetime.now)
+
+class ProcessedEmail(SQLModel, table=True):
+    """Gmail messages already looked at, so a sync never handles one twice."""
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(index=True)
+    message_id: str = Field(index=True)
+    category: str = ""
+    application_id: Optional[int] = None
+    processed_at: datetime = Field(default_factory=datetime.now)
+
 class UsageLog(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     ip_address: str = Field(index=True)

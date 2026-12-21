@@ -46,6 +46,23 @@ export interface TrackerApplication {
     date_applied?: string;
 }
 
+export interface EmailStatus {
+    configured: boolean;
+    connected: boolean;
+    email_address?: string | null;
+    last_synced_at?: string | null;
+}
+
+export interface EmailSyncChange {
+    application_id: number;
+    company: string;
+    role: string;
+    action: 'added' | 'updated';
+    from?: string;
+    status: string;
+    subject: string;
+}
+
 export interface ProfilePosition { company: string; title: string; location?: string; start?: string; end?: string; description?: string; }
 export interface ProfileEducation { school: string; degree?: string; start?: string; end?: string; notes?: string; activities?: string; }
 export interface ProfileProject { title: string; description?: string; url?: string; start?: string; end?: string; }

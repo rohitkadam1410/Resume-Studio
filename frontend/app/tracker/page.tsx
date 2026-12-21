@@ -1,8 +1,9 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import ApplicationForm from '../../components/ApplicationForm';
 import ApplicationList from '../../components/ApplicationList';
+import EmailSyncCard from '../../components/EmailSyncCard';
 
 export default function TrackerPage() {
   const router = useRouter();
@@ -21,6 +22,8 @@ export default function TrackerPage() {
       setIsLoading(false);
     }
   }, [router]);
+
+  const refreshList = useCallback(() => setRefreshTrigger(prev => prev + 1), []);
 
   const handleApplicationAdded = () => {
     setRefreshTrigger(prev => prev + 1);
@@ -68,6 +71,8 @@ export default function TrackerPage() {
           <ApplicationForm onApplicationAdded={handleApplicationAdded} />
         </div>
       )}
+
+      <EmailSyncCard onSynced={refreshList} />
 
       <ApplicationList refreshTrigger={refreshTrigger} />
     </div>
