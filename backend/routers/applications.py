@@ -7,6 +7,7 @@ import os
 from database import get_session
 from models import Application, TimelineEvent, User
 from dependencies import get_current_user
+from schemas import CoverLetterUpdate
 from scraper import fetch_job_description, extract_job_metadata
 
 router = APIRouter(tags=["applications"])
@@ -105,6 +106,8 @@ async def update_status(
     
     old_status = app.status
     app.status = status
+    if status == "Applied" and old_status != "Applied":
+        app.date_applied = datetime.now()
     session.add(app)
     
     # Add Timeline Event
@@ -148,3 +151,20 @@ async def add_timeline_event(
     await session.commit()
     await session.refresh(event)
     return event
+
+
+@router.patch("/applications/{application_id}/cover-letter", response_model=Application)
+async def update_cover_letter(
+    application_id: int,
+    req: CoverLetterUpdate,
+    session: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user)
+):
+    app = await session.get(Application, application_id)
+    if not app or app.user_id != current_user.id:
+        raise HTTPException(status_code=404, detail="Application not found")
+    app.cover_letter = req.cover_letter
+    session.add(app)
+    await session.commit()
+    await session.refresh(app)
+    return app

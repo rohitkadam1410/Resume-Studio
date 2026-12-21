@@ -1,6 +1,4 @@
 from pdf2docx import Converter
-from docx2pdf import convert
-import pythoncom
 from docx import Document
 from docx.oxml.ns import qn
 
@@ -65,8 +63,14 @@ def pdf_to_docx(pdf_path: str) -> str:
     return docx_path
 
 def docx_to_pdf(docx_path: str) -> str:
-    # Initialize COM library for Windows
-    pythoncom.CoInitialize()
+    # docx2pdf needs Microsoft Word (Windows/macOS); import lazily so the
+    # rest of the app still runs on Linux/Docker.
+    from docx2pdf import convert
+    try:
+        import pythoncom  # Windows only
+        pythoncom.CoInitialize()
+    except ImportError:
+        pass
     pdf_path = docx_path.replace(".docx", ".pdf")
     
     # Ensure fresh export by deleting existing file if any

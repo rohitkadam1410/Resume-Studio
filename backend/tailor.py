@@ -291,6 +291,7 @@ def analyze_gaps(docx_path: str, job_description: str, pdf_path: str = None) -> 
             # Ensure extracted metadata exists
             result.setdefault("company_name", "Unknown Company")
             result.setdefault("job_title", "Unknown Role")
+            result["resume_text"] = resume_text
             
             # Log some basic metrics if available
             if "sections" in result:

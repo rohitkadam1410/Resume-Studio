@@ -24,6 +24,7 @@ class Application(SQLModel, table=True):
     job_description: Optional[str] = None
     resume_path: Optional[str] = None
     saved_resume_id: Optional[int] = Field(default=None, foreign_key="savedresume.id")
+    cover_letter: Optional[str] = None
     
     # Relationship
     user: Optional[User] = Relationship(back_populates="applications")

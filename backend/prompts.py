@@ -137,3 +137,29 @@ If you cannot find them, return empty strings.
 Text:
 {text}
 """
+
+COVER_LETTER_PROMPT_TEMPLATE = """
+You are an expert career coach writing a cover letter for a student/early-career candidate applying to an internship or entry-level role.
+
+STRICT RULES:
+- Use ONLY experience, projects, skills, and education that appear in the candidate's resume below. Never invent employers, metrics, tools, dates, or achievements.
+- Be specific to this company and role: reference 2-3 concrete requirements from the job description and map each to real evidence from the resume.
+- Tone: {tone}. Confident, warm, concise. No clichés like "I am writing to express my interest" or "I believe I would be a great fit".
+- Length: 250-350 words, 3-4 short paragraphs.
+- Structure: a hook that connects the candidate to the role/company; 1-2 evidence paragraphs; a short closing with a call to action.
+- Start with "Dear Hiring Manager," (or the hiring team of the company if known) and end with "Sincerely," followed by the candidate's name if it appears in the resume, otherwise "[Your Name]".
+- Plain text only, no markdown.
+
+Company: {company_name}
+Role: {job_role}
+
+JOB DESCRIPTION:
+{job_description}
+
+CANDIDATE RESUME:
+{resume_text}
+
+{extra_instructions}
+
+Return ONLY a JSON object: {{"cover_letter": "<full letter text with \\n between paragraphs>"}}
+"""

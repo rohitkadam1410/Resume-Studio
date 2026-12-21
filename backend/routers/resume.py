@@ -8,9 +8,10 @@ import os
 import uuid
 import json
 from database import get_session
-from models import SavedResume, UsageLog, Application, User
+from models import SavedResume, UsageLog, Application, User, TimelineEvent
 from dependencies import get_optional_user, get_current_user
-from schemas import EditsRequest, SaveResumeRequest
+from schemas import EditsRequest, SaveResumeRequest, CoverLetterRequest
+from cover_letter import generate_cover_letter
 from pdf_handler import pdf_to_docx
 from tailor import analyze_gaps, generate_tailored_resume
 
@@ -106,16 +107,37 @@ async def analyze_resume(
     analysis_result = await run_in_threadpool(analyze_gaps, docx_path, job_description, pdf_path=temp_pdf_path)
     
     # We return the filename (with session ID) so the frontend can send it back for the next step
+    # Return the full analysis (cover letter, interview prep, etc. included);
+    # earlier versions only passed a few fields through and dropped the rest.
     return {
-        "message": "Analysis complete", 
+        **analysis_result,
+        "message": "Analysis complete",
         "sections": analysis_result.get("sections", []),
         "initial_score": analysis_result.get("initial_score", 0),
         "projected_score": analysis_result.get("projected_score", 0),
         "company_name": analysis_result.get("company_name", "Unknown Company"),
         "job_title": analysis_result.get("job_title", "Unknown Role"),
         "filename": temp_pdf_path, # Returning the temp path as the handle
-        "temp_docx_path": docx_path 
+        "temp_docx_path": docx_path
     }
+
+@router.post("/api/cover-letter")
+async def cover_letter_endpoint(req: CoverLetterRequest):
+    try:
+        letter = await run_in_threadpool(
+            generate_cover_letter,
+            req.resume_text,
+            req.job_description,
+            req.company_name or "",
+            req.job_role or "",
+            req.tone or "professional",
+            req.extra_instructions or "",
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    if not letter:
+        raise HTTPException(status_code=502, detail="Cover letter generation failed. Please try again.")
+    return {"cover_letter": letter}
 
 @router.post("/generate")
 async def generate_resume_endpoint(request: EditsRequest):
@@ -184,8 +206,10 @@ async def save_resume(
             user_id=current_user.id,
             company_name=req.company_name,
             job_role=req.job_role,
-            status="Started",
+            status="Ready to Apply",
+            job_link=req.job_link,
             job_description=req.job_description,
+            cover_letter=req.cover_letter,
             saved_resume_id=saved_resume.id,
             resume_path=saved_path if os.path.exists(saved_path) else None 
         )
@@ -193,6 +217,12 @@ async def save_resume(
         await session.commit()
         await session.refresh(new_app)
         application_id = new_app.id
+        session.add(TimelineEvent(
+            application_id=new_app.id,
+            title="Prepared",
+            description="Tailored resume" + (" and cover letter" if req.cover_letter else "") + " ready",
+        ))
+        await session.commit()
     
     return {
         "message": "Resume saved successfully", 

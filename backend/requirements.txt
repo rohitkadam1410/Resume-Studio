@@ -6,7 +6,8 @@ openai
 python-docx
 docx2pdf
 python-dotenv
-sqlmodel
+sqlmodel==0.0.24
+sqlalchemy>=2.0,<2.1
 beautifulsoup4
 requests
 google-generativeai
@@ -15,3 +16,4 @@ passlib[bcrypt]
 aiosqlite
 mlflow
 apscheduler
+greenlet
