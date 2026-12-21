@@ -4,6 +4,8 @@ Resume Tailor AI is a powerful tool that helps you customize your resume for spe
 
 ## 🚀 Features
 
+- **One-click prepare**: tailored resume + editable cover letter, saved straight into the application tracker
+- **Application Tracker**: every prepared application in one place; mark it applied with one click
 - **Smart Analysis**: Uses OpenAI's GPT-4 to understand both your resume and the job description.
 - **Layout Preservation**: Converts PDF to DOCX for editing and back to PDF, maintaining your professional formatting.
 - **Instant Tailoring**: Rewrites content to match keywords and requirements.
@@ -27,8 +29,8 @@ Resume Tailor AI is a powerful tool that helps you customize your resume for spe
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/resume-tailor.git
-cd resume-tailor
+git clone https://github.com/rohitkadam1410/resume-studio.git
+cd resume-studio
 ```
 
 ### 2. Backend Setup
@@ -48,7 +50,7 @@ pip install -r requirements.txt
 ```
 
 **Environment Variables:**
-Create a `.env` file in the root or backend directory (or export variables) with your OpenAI API Key:
+Copy `.env.example` to `.env` in the repo root and fill in your OpenAI API key and a `SECRET_KEY`:
 ```
 OPENAI_API_KEY=sk-your-api-key-here
 ```
