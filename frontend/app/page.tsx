@@ -10,6 +10,7 @@ import { ResumePreview } from '@/components/resume-tailor/ResumePreview';
 import { Scorecard } from '@/components/resume-tailor/Scorecard';
 import { SaveResumeModal } from '@/components/resume-tailor/SaveResumeModal';
 import { Toast } from '@/components/Toast';
+import { ApplicationReady } from '@/components/resume-tailor/ApplicationReady';
 
 export default function TailorPage() {
     const {
@@ -28,7 +29,9 @@ export default function TailorPage() {
         sections, setSections,
         jobUnderstanding, candidateFit, proposedSummary,
         skillsImprovements, atsKeywords, structureSuggestions,
-        coverLetter, recruiterPitch, interviewPrep, finalVerdict,
+        coverLetter, setCoverLetter, recruiterPitch, interviewPrep, finalVerdict,
+        isGeneratingCover, handleGenerateCoverLetter,
+        applicationId, isMarkedApplied, handleMarkApplied,
         initialScore, projectedScore,
         companyName, setCompanyName,
         jobRole, setJobRole,
@@ -142,6 +145,9 @@ export default function TailorPage() {
                                     atsKeywords={atsKeywords}
                                     structureSuggestions={structureSuggestions}
                                     coverLetter={coverLetter}
+                                    setCoverLetter={setCoverLetter}
+                                    isGeneratingCover={isGeneratingCover}
+                                    onGenerateCoverLetter={handleGenerateCoverLetter}
                                     recruiterPitch={recruiterPitch}
                                     interviewPrep={interviewPrep}
                                     finalVerdict={finalVerdict}
@@ -154,6 +160,20 @@ export default function TailorPage() {
                             )}
 
                             {/* Comparison / Preview View */}
+                            {savedResumeId && (
+                                <ApplicationReady
+                                    companyName={companyName}
+                                    jobRole={jobRole}
+                                    jobLink={jdUrl}
+                                    coverLetter={coverLetter || ''}
+                                    applicationId={applicationId}
+                                    isMarkedApplied={isMarkedApplied}
+                                    onMarkApplied={handleMarkApplied}
+                                    onDownload={handleDownload}
+                                    isDownloading={isDownloading}
+                                />
+                            )}
+
                             {viewMode === 'preview' && sections && (
                                 <ResumePreview
                                     sections={sections}

@@ -37,6 +37,10 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
     const [atsKeywords, setAtsKeywords] = useState<string[] | undefined>(undefined);
     const [structureSuggestions, setStructureSuggestions] = useState<string[] | undefined>(undefined);
     const [coverLetter, setCoverLetter] = useState<string | undefined>(undefined);
+    const [resumeText, setResumeText] = useState('');
+    const [isGeneratingCover, setIsGeneratingCover] = useState(false);
+    const [applicationId, setApplicationId] = useState<number | null>(null);
+    const [isMarkedApplied, setIsMarkedApplied] = useState(false);
     const [recruiterPitch, setRecruiterPitch] = useState<RecruiterPitch | undefined>(undefined);
     const [interviewPrep, setInterviewPrep] = useState<InterviewPrep | undefined>(undefined);
     const [finalVerdict, setFinalVerdict] = useState<FinalVerdict | undefined>(undefined);
@@ -68,6 +72,9 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 if (parsed.uploadedFilename) setUploadedFilename(parsed.uploadedFilename);
                 if (parsed.initialScore) setInitialScore(parsed.initialScore);
                 if (parsed.projectedScore) setProjectedScore(parsed.projectedScore);
+                if (parsed.coverLetter) setCoverLetter(parsed.coverLetter);
+                if (parsed.resumeText) setResumeText(parsed.resumeText);
+                if (parsed.jdUrl) setJdUrl(parsed.jdUrl);
 
                 setToast({ message: "Resumed your session!", type: 'success' });
                 localStorage.removeItem(TEMP_STATE_KEY);
@@ -154,6 +161,9 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 setAtsKeywords(data.ats_keywords);
                 setStructureSuggestions(data.structure_suggestions);
                 setCoverLetter(data.cover_letter);
+                setResumeText(data.resume_text || '');
+                setApplicationId(null);
+                setIsMarkedApplied(false);
                 setRecruiterPitch(data.recruiter_pitch);
                 setInterviewPrep(data.interview_prep);
                 setFinalVerdict(data.final_verdict);
@@ -228,7 +238,10 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 jobRole: overrideJobRole || jobRole,
                 uploadedFilename,
                 initialScore,
-                projectedScore
+                projectedScore,
+                coverLetter,
+                resumeText,
+                jdUrl
             };
             localStorage.setItem(TEMP_STATE_KEY, JSON.stringify(stateToSave));
             setToast({ message: "Please login to save. Redirecting...", type: 'info' });
@@ -264,11 +277,14 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 job_role: finalRole,
                 job_description: jobDescription,
                 initial_score: initialScore,
-                projected_score: projectedScore
+                projected_score: projectedScore,
+                job_link: jdUrl || undefined,
+                cover_letter: coverLetter || undefined
             }, token);
 
             if (data.id) {
                 setSavedResumeId(data.id);
+                setApplicationId(data.application_id ?? null);
                 setViewMode('preview');
                 setStatus('Resume saved successfully!');
             } else {
@@ -279,6 +295,44 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
             setStatus('Error connecting to server.');
         } finally {
             setIsSaving(false);
+        }
+    };
+
+    const handleGenerateCoverLetter = async (tone: string = 'professional', extraInstructions: string = '') => {
+        const sourceText = resumeText || (sections ? sections.map(s => s.original_text || '').join('\n\n') : '');
+        if (!sourceText || !jobDescription) {
+            setToast({ message: 'Run the analysis first so we have your resume and the job description.', type: 'error' });
+            return;
+        }
+        setIsGeneratingCover(true);
+        try {
+            const data = await api.generateCoverLetter({
+                resume_text: sourceText,
+                job_description: jobDescription,
+                company_name: companyName,
+                job_role: jobRole,
+                tone,
+                extra_instructions: extraInstructions,
+            });
+            setCoverLetter(data.cover_letter);
+        } catch (error) {
+            console.error('Cover letter error:', error);
+            setToast({ message: 'Could not generate the cover letter. Please try again.', type: 'error' });
+        } finally {
+            setIsGeneratingCover(false);
+        }
+    };
+
+    const handleMarkApplied = async () => {
+        if (!applicationId) return;
+        try {
+            const token = localStorage.getItem('auth_token') || '';
+            await api.updateApplicationStatus(applicationId, 'Applied', token);
+            setIsMarkedApplied(true);
+            setToast({ message: 'Marked as applied. Good luck!', type: 'success' });
+        } catch (error) {
+            console.error('Mark applied error:', error);
+            setToast({ message: 'Could not update the tracker.', type: 'error' });
         }
     };
 
@@ -307,7 +361,9 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
         sections, setSections,
         jobUnderstanding, candidateFit, proposedSummary,
         skillsImprovements, atsKeywords, structureSuggestions,
-        coverLetter, recruiterPitch, interviewPrep, finalVerdict,
+        coverLetter, setCoverLetter, recruiterPitch, interviewPrep, finalVerdict,
+        isGeneratingCover, handleGenerateCoverLetter,
+        applicationId, isMarkedApplied, handleMarkApplied,
         uploadedFilename,
         initialScore, projectedScore,
         companyName, setCompanyName,

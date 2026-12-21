@@ -7,6 +7,7 @@ import {
     InterviewPrep, 
     FinalVerdict 
 } from '../../types';
+import { CoverLetterEditor } from './CoverLetterEditor';
 
 interface AnalysisReviewProps {
     jobUnderstanding?: JobUnderstanding;
@@ -17,6 +18,9 @@ interface AnalysisReviewProps {
     atsKeywords?: string[];
     structureSuggestions?: string[];
     coverLetter?: string;
+    setCoverLetter: (text: string) => void;
+    isGeneratingCover: boolean;
+    onGenerateCoverLetter: (tone: string, extraInstructions: string) => void;
     recruiterPitch?: RecruiterPitch;
     interviewPrep?: InterviewPrep;
     finalVerdict?: FinalVerdict;
@@ -30,7 +34,8 @@ interface AnalysisReviewProps {
 export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
     jobUnderstanding, candidateFit, proposedSummary, sections,
     skillsImprovements, atsKeywords, structureSuggestions,
-    coverLetter, recruiterPitch, interviewPrep, finalVerdict,
+    coverLetter, setCoverLetter, isGeneratingCover, onGenerateCoverLetter,
+    recruiterPitch, interviewPrep, finalVerdict,
     isAuthenticated, isSaving, onSaveClick,
     onUpdateSuggestion, onSuggestionStatus
 }) => {
@@ -381,13 +386,12 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
 
             {/* Extras: Cover Letter & Interview Prep */}
             <div className="grid grid-cols-1 gap-8 mt-10">
-                {coverLetter && (
-                    <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm relative group overflow-hidden">
-                        <div className="absolute top-0 left-0 w-2 h-full bg-slate-800"></div>
-                        <h3 className="text-xl font-bold text-slate-800 mb-4 ml-2">Role-Specific Cover Letter</h3>
-                        <p className="text-slate-700 whitespace-pre-wrap font-serif leading-relaxed px-4">{coverLetter}</p>
-                    </div>
-                )}
+                <CoverLetterEditor
+                    coverLetter={coverLetter || ''}
+                    setCoverLetter={setCoverLetter}
+                    isGenerating={isGeneratingCover}
+                    onRegenerate={onGenerateCoverLetter}
+                />
                 
                 {interviewPrep && (
                     <div className="bg-gradient-to-br from-indigo-50 to-blue-50 p-6 rounded-2xl border border-indigo-100 shadow-sm">
@@ -432,7 +436,7 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                             : 'bg-green-600 hover:bg-green-700 text-white hover:shadow-green-500/30 hover:-translate-y-0.5 active:translate-y-0'
                         }`}
                 >
-                    {isSaving ? 'Saving...' : (isAuthenticated ? 'Save to Tracker & Download DOCX' : 'Login to Save')}
+                    {isSaving ? 'Saving...' : (isAuthenticated ? 'Save Resume + Cover Letter to Tracker' : 'Login to Save')}
                 </button>
             </div>
         </div>

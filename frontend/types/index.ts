@@ -29,6 +29,8 @@ export interface ResumeSaveData {
     job_description: string;
     initial_score: number;
     projected_score: number;
+    job_link?: string;
+    cover_letter?: string;
 }
 
 export interface UsageResponse {
@@ -94,6 +96,7 @@ export interface AnalyzeResponse {
     projected_score?: number;
     company_name?: string;
     job_title?: string;
+    resume_text?: string;
 }
 
 export interface GenerateResponse {

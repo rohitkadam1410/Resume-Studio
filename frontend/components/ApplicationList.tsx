@@ -13,6 +13,7 @@ interface Application {
     resume_path: string;
     job_description?: string;
     saved_resume_id?: number;
+    cover_letter?: string;
 }
 
 export default function ApplicationList({ refreshTrigger }: { refreshTrigger: number }) {
@@ -22,7 +23,7 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
     const [newComment, setNewComment] = useState('');
     const router = useRouter();
 
-    const statusOptions = ['Started', 'Applied', 'Interview', 'Offered', 'Rejected'];
+    const statusOptions = ['Started', 'Ready to Apply', 'Applied', 'Interview', 'Offered', 'Rejected'];
 
     useEffect(() => {
         const token = localStorage.getItem('auth_token');
@@ -197,7 +198,8 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
                                         value={app.status}
                                         onChange={(e) => handleStatusChange(app, e.target.value)}
                                         className={`px-3 py-1.5 text-xs font-semibold rounded-full border-2 cursor-pointer transition-colors
-                                            ${app.status === 'Started' ? 'bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100' :
+                                            ${app.status === 'Ready to Apply' ? 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100' :
+                                            app.status === 'Started' ? 'bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100' :
                                                 app.status === 'Applied' ? 'bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100' :
                                                     app.status === 'Interview' ? 'bg-yellow-50 text-yellow-800 border-yellow-200 hover:bg-yellow-100' :
                                                         app.status === 'Rejected' ? 'bg-red-50 text-red-800 border-red-200 hover:bg-red-100' :
@@ -290,6 +292,20 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
                         </div>
 
                         <div className="p-6 overflow-y-auto max-h-[50vh]">
+                            {selectedApp.cover_letter && (
+                                <div className="mb-6">
+                                    <div className="flex items-center justify-between mb-2">
+                                        <h3 className="text-lg font-semibold text-slate-900">Cover Letter</h3>
+                                        <button
+                                            onClick={() => navigator.clipboard.writeText(selectedApp.cover_letter || '')}
+                                            className="px-3 py-1 text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50"
+                                        >
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <p className="whitespace-pre-wrap font-serif text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">{selectedApp.cover_letter}</p>
+                                </div>
+                            )}
                             <h3 className="text-lg font-semibold text-slate-900 mb-4">Timeline & Notes</h3>
 
                             {timeline.length === 0 ? (
