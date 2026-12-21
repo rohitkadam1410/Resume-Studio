@@ -72,14 +72,20 @@ export default function TailorPage() {
                 {/* Main Content Area (Left) */}
                 <div className="lg:col-span-2 space-y-8">
                     <div className="text-center lg:text-left mb-8">
-                        <h2 className="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Tailor your resume in seconds.</h2>
+                        <span className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold ring-1 ring-indigo-100">
+                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                            Resume + cover letter + tracker, in one flow
+                        </span>
+                        <h2 className="text-4xl font-bold text-slate-900 mb-4 tracking-tight">
+                            Apply in minutes, <span className="bg-gradient-to-r from-indigo-600 to-violet-500 bg-clip-text text-transparent">not hours.</span>
+                        </h2>
                         <p className="text-lg text-slate-600 max-w-2xl mx-auto">
                             Upload your existing PDF resume and the job description you are targeting.
                             Review our AI&apos;s suggestions before generating your final resume.
                         </p>
                     </div>
 
-                    <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+                    <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] border border-slate-200/70 overflow-hidden">
                         <div className="p-8 md:p-10 space-y-8">
 
                             {/* Step 1: Upload */}
@@ -90,7 +96,7 @@ export default function TailorPage() {
                                 disabled={isLoading || !!sections || !!downloadUrl}
                             />
 
-                            <hr className="border-slate-100" />
+                            <hr className="border-slate-200/70" />
 
                             {/* Step 2: Job Description */}
                             <JobDescriptionStep
@@ -196,7 +202,7 @@ export default function TailorPage() {
                     </div>
 
                     <p className="text-center text-slate-400 mt-12 text-sm">
-                        Powered by GPT-4 and Advanced Resume Logic. Private & Secure.
+                        Grounded in your real experience. Nothing invented.
                     </p>
                 </div>
 

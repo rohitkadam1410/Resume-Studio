@@ -18,7 +18,7 @@ export const SaveResumeModal: React.FC<SaveResumeModalProps> = ({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/30 backdrop-blur-sm animate-fade-in">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 transform transition-all scale-100">
                 <h3 className="text-xl font-bold text-slate-800 mb-4">Save Application</h3>
                 <p className="text-slate-600 mb-6 text-sm">Review the details below before saving to your tracker.</p>

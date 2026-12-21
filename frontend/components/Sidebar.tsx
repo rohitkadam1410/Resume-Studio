@@ -25,23 +25,23 @@ export default function Sidebar() {
     const isActive = (path: string) => pathname === path;
 
     return (
-        <div className={`${isCollapsed ? 'w-20' : 'w-64'} h-full bg-slate-900 text-white flex flex-col shadow-xl transition-all duration-300`}>
-            <div className="p-6 border-b border-slate-800 flex items-center justify-between">
+        <div className={`${isCollapsed ? 'w-20' : 'w-64'} h-full bg-white/80 backdrop-blur-xl text-slate-700 flex flex-col border-r border-slate-200/70 transition-all duration-300`}>
+            <div className="p-6 border-b border-slate-200/70 flex items-center justify-between">
                 {!isCollapsed && (
                     <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center font-bold text-lg">R</div>
-                        <span className="text-xl font-bold tracking-tight">Resume Tailor</span>
+                        <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-xl flex items-center justify-center font-bold text-lg text-white shadow-md shadow-indigo-500/25">R</div>
+                        <span className="text-lg font-semibold tracking-tight text-slate-900">Resume Studio</span>
                     </div>
                 )}
                 {isCollapsed && (
-                    <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center font-bold text-lg mx-auto">R</div>
+                    <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-xl flex items-center justify-center font-bold text-lg text-white shadow-md shadow-indigo-500/25 mx-auto">R</div>
                 )}
             </div>
 
-            <nav className="flex-1 px-4 py-6 space-y-2">
+            <nav className="flex-1 px-3 py-6 space-y-1">
                 <Link
                     href="/"
-                    className={`flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-4 py-3 rounded-lg transition-colors ${isActive('/') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                    className={`flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-3.5 py-2.5 rounded-xl transition-colors ${isActive('/') ? 'bg-indigo-50 text-indigo-700 font-semibold ring-1 ring-indigo-100' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                         }`}
                     title="Resume Tailor"
                 >
@@ -51,9 +51,9 @@ export default function Sidebar() {
 
                 <Link
                     href="/tracker"
-                    className={`flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-4 py-3 rounded-lg transition-colors ${isAuthenticated
-                            ? (isActive('/tracker') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' : 'text-slate-400 hover:bg-slate-800 hover:text-white')
-                            : 'text-slate-600 opacity-50 cursor-not-allowed'
+                    className={`flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-3.5 py-2.5 rounded-xl transition-colors ${isAuthenticated
+                            ? (isActive('/tracker') ? 'bg-indigo-50 text-indigo-700 font-semibold ring-1 ring-indigo-100' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900')
+                            : 'text-slate-400 opacity-60 cursor-not-allowed'
                         }`}
                     title={isAuthenticated ? "Tracker" : "Login required"}
                     onClick={(e) => {
@@ -71,7 +71,7 @@ export default function Sidebar() {
                 {isAuthenticated ? (
                     <button
                         onClick={handleLogout}
-                        className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-4 py-3 rounded-lg transition-colors text-slate-400 hover:bg-slate-800 hover:text-white`}
+                        className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-3.5 py-2.5 rounded-xl transition-colors text-slate-500 hover:bg-slate-100 hover:text-slate-900`}
                         title="Logout"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
@@ -80,7 +80,7 @@ export default function Sidebar() {
                 ) : (
                     <Link
                         href="/login"
-                        className={`flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-4 py-3 rounded-lg transition-colors ${isActive('/login') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                        className={`flex items-center ${isCollapsed ? 'justify-center' : 'space-x-3'} px-3.5 py-2.5 rounded-xl transition-colors ${isActive('/login') ? 'bg-indigo-50 text-indigo-700 font-semibold ring-1 ring-indigo-100' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                             }`}
                         title="Login"
                     >
@@ -90,10 +90,10 @@ export default function Sidebar() {
                 )}
             </nav>
 
-            <div className="p-4 border-t border-slate-800">
+            <div className="p-4 border-t border-slate-200/70">
                 <button
                     onClick={() => setIsCollapsed(!isCollapsed)}
-                    className="w-full flex items-center justify-center px-4 py-3 bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors"
+                    className="w-full flex items-center justify-center px-4 py-3 text-slate-500 hover:bg-slate-100 hover:text-slate-900 rounded-xl transition-colors"
                     title={isCollapsed ? 'Expand' : 'Collapse'}
                 >
                     <svg className={`w-5 h-5 transition-transform ${isCollapsed ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">

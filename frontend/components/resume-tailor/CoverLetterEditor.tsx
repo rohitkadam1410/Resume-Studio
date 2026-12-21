@@ -29,8 +29,8 @@ export const CoverLetterEditor: React.FC<CoverLetterEditorProps> = ({
     const wordCount = coverLetter.trim() ? coverLetter.trim().split(/\s+/).length : 0;
 
     return (
-        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-2 h-full bg-slate-800"></div>
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-violet-500"></div>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4 ml-2">
                 <h3 className="text-xl font-bold text-slate-800">Cover Letter</h3>
                 <div className="flex items-center gap-2">
@@ -49,7 +49,7 @@ export const CoverLetterEditor: React.FC<CoverLetterEditorProps> = ({
                 value={coverLetter}
                 onChange={(e) => setCoverLetter(e.target.value)}
                 placeholder={isGenerating ? 'Writing your cover letter...' : 'Your cover letter will appear here. Click Generate to write one.'}
-                className="w-full min-h-[320px] p-4 ml-2 rounded-xl border border-slate-200 bg-white font-serif leading-relaxed text-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none resize-y"
+                className="w-full min-h-[320px] p-4 ml-2 rounded-xl border border-slate-200 bg-slate-50/50 font-serif leading-relaxed text-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none resize-y"
                 style={{ width: 'calc(100% - 0.5rem)' }}
             />
 
@@ -71,7 +71,7 @@ export const CoverLetterEditor: React.FC<CoverLetterEditorProps> = ({
                 <button
                     onClick={() => onRegenerate(tone, extra)}
                     disabled={isGenerating}
-                    className="px-4 py-2 text-sm font-bold rounded-lg bg-slate-800 text-white hover:bg-slate-900 disabled:opacity-50"
+                    className="px-4 py-2 text-sm font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm disabled:opacity-50"
                 >
                     {isGenerating ? 'Writing...' : coverLetter ? 'Regenerate' : 'Generate'}
                 </button>

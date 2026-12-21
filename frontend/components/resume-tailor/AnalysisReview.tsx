@@ -57,7 +57,7 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                 {/* Section 1: Job Understanding */}
                 {jobUnderstanding && (
                     <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
-                        <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">1. Job Understanding</h3>
+                        <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200/70 pb-2">1. Job Understanding</h3>
                         <div className="space-y-4">
                             <div>
                                 <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Company Needs</p>
@@ -98,7 +98,7 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
                 {/* Section 2: Candidate Fit Assessment */}
                 {candidateFit && (
                     <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
-                        <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-2">
+                        <div className="flex justify-between items-center mb-4 border-b border-slate-200/70 pb-2">
                             <h3 className="text-xl font-bold text-slate-800">2. Candidate Fit Assessment</h3>
                             <div className="flex items-center space-x-3">
                                 <span className={`px-3 py-1 rounded-full text-sm font-bold ${candidateFit.is_competitive ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}>
@@ -156,7 +156,7 @@ export const AnalysisReview: React.FC<AnalysisReviewProps> = ({
 
                     {finalVerdict && (
                         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                            <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Final Verdict</h3>
+                            <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200/70 pb-2">Final Verdict</h3>
                             <div className="space-y-4">
                                 <div>
                                     <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Overall Competitiveness</p>

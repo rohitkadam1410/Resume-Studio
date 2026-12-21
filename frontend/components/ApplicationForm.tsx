@@ -87,26 +87,26 @@ export default function ApplicationForm({ onApplicationAdded }: { onApplicationA
     };
 
     return (
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md mb-8">
-            <h2 className="text-xl font-bold mb-4 text-gray-800 dark:text-gray-100">Add New Application</h2>
+        <div className="bg-white p-6 rounded-lg shadow-md mb-8">
+            <h2 className="text-xl font-bold mb-4 text-gray-800">Add New Application</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Company Name</label>
+                        <label className="block text-sm font-medium text-gray-700">Company Name</label>
                         <input
                             type="text"
                             required
-                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white p-2 border"
+                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border"
                             value={companyName}
                             onChange={(e) => setCompanyName(e.target.value)}
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Job Role</label>
+                        <label className="block text-sm font-medium text-gray-700">Job Role</label>
                         <input
                             type="text"
                             required
-                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white p-2 border"
+                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border"
                             value={jobRole}
                             onChange={(e) => setJobRole(e.target.value)}
                         />
@@ -114,11 +114,11 @@ export default function ApplicationForm({ onApplicationAdded }: { onApplicationA
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Job Link</label>
+                    <label className="block text-sm font-medium text-gray-700">Job Link</label>
                     <div className="flex">
                         <input
                             type="url"
-                            className="mt-1 flex-1 rounded-l-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white p-2 border"
+                            className="mt-1 flex-1 rounded-l-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border"
                             value={jobLink}
                             onChange={(e) => setJobLink(e.target.value)}
                             placeholder="https://linkedin.com/jobs/..."
@@ -135,10 +135,10 @@ export default function ApplicationForm({ onApplicationAdded }: { onApplicationA
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Job Description</label>
+                    <label className="block text-sm font-medium text-gray-700">Job Description</label>
                     <textarea
                         rows={4}
-                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white p-2 border"
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border"
                         value={jobDescription}
                         onChange={(e) => setJobDescription(e.target.value)}
                         placeholder="Paste JD here or use Fetch button..."
@@ -147,21 +147,21 @@ export default function ApplicationForm({ onApplicationAdded }: { onApplicationA
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Select Resume</label>
+                        <label className="block text-sm font-medium text-gray-700">Select Resume</label>
                         <input
                             type="file"
                             accept=".pdf"
                             required
                             onChange={(e) => setResume(e.target.files ? e.target.files[0] : null)}
-                            className="mt-1 block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                            className="mt-1 block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
+                        <label className="block text-sm font-medium text-gray-700">Status</label>
                         <select
                             value={status}
                             onChange={(e) => setStatus(e.target.value)}
-                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white p-2 border"
+                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border"
                         >
                             <option>Applied</option>
                             <option>Interview</option>

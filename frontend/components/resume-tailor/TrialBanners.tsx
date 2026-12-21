@@ -16,7 +16,7 @@ export const TrialBanners: React.FC<TrialBannersProps> = ({ isAuthenticated, usa
                 <div className="fixed top-4 right-4 z-50 animate-fade-in">
                     <Link
                         href="/login"
-                        className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 group"
+                        className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full shadow-lg hover:shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] transition-all hover:scale-105 group"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -73,7 +73,7 @@ export const TrialBanners: React.FC<TrialBannersProps> = ({ isAuthenticated, usa
 
             {/* Limit Reached - Redirect Banner */}
             {!isAuthenticated && usageCount >= 2 && (
-                <div className="mb-6 p-6 bg-gradient-to-r from-red-500 to-pink-500 rounded-xl shadow-xl border border-red-400 animate-fade-in-up">
+                <div className="mb-6 p-6 bg-gradient-to-r from-red-500 to-pink-500 rounded-xl shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] border border-red-400 animate-fade-in-up">
                     <div className="text-center text-white">
                         <div className="mb-4">
                             <svg className="w-16 h-16 mx-auto text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">

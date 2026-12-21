@@ -77,7 +77,7 @@ export const JobDescriptionStep: React.FC<JobDescriptionStepProps> = ({
             )}
 
             {/* Metadata Inputs (Auto-filled or Manual) */}
-            <div className="grid grid-cols-2 gap-4 mt-6 border-t border-slate-100 pt-4">
+            <div className="grid grid-cols-2 gap-4 mt-6 border-t border-slate-200/70 pt-4">
                 <div>
                     <label className="block text-sm font-bold text-slate-700 mb-1 ml-1">Company Name</label>
                     <input

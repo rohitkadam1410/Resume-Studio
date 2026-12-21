@@ -472,27 +472,27 @@ export default function ResumeViewerPage() {
                 {/* Right Sidebar - Scorecard */}
                 <div className="lg:col-span-1">
                     <div className="sticky top-24 transition-all duration-500">
-                        <div className="bg-slate-900 rounded-2xl p-6 text-white shadow-xl animate-fade-in-up">
+                        <div className="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-sm animate-fade-in-up text-slate-900">
                             <div className="mb-6">
-                                <h3 className="text-xl font-bold text-slate-100 flex items-center">
-                                    <svg className="w-5 h-5 mr-2 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                                <h3 className="text-lg font-semibold text-slate-900 flex items-center">
+                                    <svg className="w-5 h-5 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
                                     Scorecard
                                 </h3>
-                                <p className="text-slate-400 text-sm mt-1">Analysis results.</p>
+                                <p className="text-slate-500 text-sm mt-1">Analysis results.</p>
                             </div>
 
                             <div className="space-y-6">
-                                <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+                                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/70">
                                     <div className="flex justify-between items-end mb-2">
-                                        <span className="text-slate-400 text-sm">Initial Match</span>
-                                        <span className="text-2xl font-bold text-white">{resume.initial_score || 0}%</span>
+                                        <span className="text-slate-600 text-sm">Initial Match</span>
+                                        <span className="text-2xl font-bold text-slate-900">{resume.initial_score || 0}%</span>
                                     </div>
-                                    <div className="w-full bg-slate-800 rounded-full h-2">
-                                        <div className="bg-slate-500 h-2 rounded-full transition-all duration-1000" style={{ width: `${resume.initial_score || 0}%` }}></div>
+                                    <div className="w-full bg-slate-200 rounded-full h-2">
+                                        <div className="bg-slate-400 h-2 rounded-full transition-all duration-1000" style={{ width: `${resume.initial_score || 0}%` }}></div>
                                     </div>
                                 </div>
 
-                                <div className="relative p-6 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-xl shadow-lg border border-indigo-500 overflow-hidden group">
+                                <div className="relative p-6 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-xl shadow-md shadow-indigo-500/20 overflow-hidden group">
                                     <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
                                         <svg className="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" /></svg>
                                     </div>

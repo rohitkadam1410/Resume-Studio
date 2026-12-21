@@ -167,11 +167,11 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
 
     return (
         <div className="mt-8">
-            <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-100">Application History</h2>
+            <h2 className="text-2xl font-bold mb-4 text-gray-800">Application History</h2>
             <div className="overflow-x-auto">
-                <table className="min-w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm">
+                <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
                     <thead>
-                        <tr className="bg-gray-50 dark:bg-gray-700 text-left text-xs font-semibold text-gray-600 dark:text-gray-200 uppercase tracking-wider">
+                        <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                             <th className="px-6 py-3">Date</th>
                             <th className="px-6 py-3">Company</th>
                             <th className="px-6 py-3">Role</th>
@@ -181,16 +181,16 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
                             <th className="px-6 py-3">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody className="divide-y divide-gray-200">
                         {applications.map((app) => (
-                            <tr key={app.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                            <tr key={app.id} className="hover:bg-gray-50 transition">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                     {new Date(app.date_applied).toLocaleDateString()}
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                                     {app.company_name}
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                     {app.job_role}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap">
@@ -222,7 +222,7 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
                                         <span className="text-gray-400 text-xs italic">Not Tailored</span>
                                     )}
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-blue-600 dark:text-blue-400">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
                                     {app.job_link && (
                                         <a href={app.job_link} target="_blank" rel="noopener noreferrer" className="hover:underline">
                                             View
@@ -266,7 +266,7 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
                     </tbody>
                 </table>
                 {applications.length === 0 && (
-                    <div className="text-center py-4 text-gray-500 dark:text-gray-400">
+                    <div className="text-center py-4 text-gray-500">
                         No applications tracked yet.
                     </div>
                 )}
@@ -274,7 +274,7 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
 
             {/* Details Modal */}
             {selectedApp && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden">
                         <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                             <div>

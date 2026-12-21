@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Resume Tailor AI",
+  title: "Resume Studio",
   description: "Track applications and tailor resumes.",
 };
 
@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen overflow-hidden`}>
-        <div className="flex h-full bg-slate-50">
+        <div className="flex h-full">
           <Sidebar />
           <main className="flex-1 h-full overflow-y-auto w-full">
             {children}
