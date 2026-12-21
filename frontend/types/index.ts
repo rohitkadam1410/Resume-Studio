@@ -31,6 +31,19 @@ export interface ResumeSaveData {
     projected_score: number;
     job_link?: string;
     cover_letter?: string;
+    application_id?: number;
+}
+
+export interface TrackerApplication {
+    id: number;
+    company_name: string;
+    job_role: string;
+    job_link?: string;
+    status: string;
+    job_description?: string;
+    cover_letter?: string;
+    saved_resume_id?: number;
+    date_applied?: string;
 }
 
 export interface ProfilePosition { company: string; title: string; location?: string; start?: string; end?: string; description?: string; }

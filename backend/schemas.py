@@ -36,6 +36,7 @@ class SaveResumeRequest(BaseModel):
     job_description: Optional[str] = None
     job_link: Optional[str] = None
     cover_letter: Optional[str] = None
+    application_id: Optional[int] = None
 
 class CoverLetterRequest(BaseModel):
     resume_text: str
@@ -45,6 +46,14 @@ class CoverLetterRequest(BaseModel):
     tone: Optional[str] = "professional"
     extra_instructions: Optional[str] = ""
     use_profile: Optional[bool] = True
+
+class CaptureJobRequest(BaseModel):
+    company_name: Optional[str] = ""
+    job_role: Optional[str] = ""
+    job_link: Optional[str] = None
+    job_description: Optional[str] = ""
+    status: Optional[str] = "Saved"
+    source: Optional[str] = "extension"
 
 class CoverLetterUpdate(BaseModel):
     cover_letter: str

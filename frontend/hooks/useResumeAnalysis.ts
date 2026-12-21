@@ -42,6 +42,8 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
     const [applicationId, setApplicationId] = useState<number | null>(null);
     const [isMarkedApplied, setIsMarkedApplied] = useState(false);
     const [coverUsedProfile, setCoverUsedProfile] = useState(false);
+    // Set when tailoring a job that is already in the tracker (from the extension or tracker)
+    const [linkedApplicationId, setLinkedApplicationId] = useState<number | null>(null);
     const [recruiterPitch, setRecruiterPitch] = useState<RecruiterPitch | undefined>(undefined);
     const [interviewPrep, setInterviewPrep] = useState<InterviewPrep | undefined>(undefined);
     const [finalVerdict, setFinalVerdict] = useState<FinalVerdict | undefined>(undefined);
@@ -76,12 +78,30 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 if (parsed.coverLetter) setCoverLetter(parsed.coverLetter);
                 if (parsed.resumeText) setResumeText(parsed.resumeText);
                 if (parsed.jdUrl) setJdUrl(parsed.jdUrl);
+                if (parsed.linkedApplicationId) setLinkedApplicationId(parsed.linkedApplicationId);
 
                 setToast({ message: "Resumed your session!", type: 'success' });
                 localStorage.removeItem(TEMP_STATE_KEY);
             } catch (e) {
                 console.error("Failed to restore state", e);
             }
+        }
+
+        // Opened as /?application_id=N (from the browser extension or the tracker):
+        // prefill everything from that tracker entry
+        const appIdParam = new URLSearchParams(window.location.search).get('application_id');
+        const token = localStorage.getItem('auth_token');
+        if (appIdParam && token && !savedState) {
+            api.getApplication(Number(appIdParam), token)
+                .then(app => {
+                    setLinkedApplicationId(app.id);
+                    if (app.job_description) setJobDescription(app.job_description);
+                    if (app.company_name && app.company_name !== 'Unknown') setCompanyName(app.company_name);
+                    if (app.job_role && app.job_role !== 'Unknown') setJobRole(app.job_role);
+                    if (app.job_link) setJdUrl(app.job_link);
+                    setToast({ message: `Loaded ${app.job_role} at ${app.company_name} from your tracker. Upload your resume to tailor it.`, type: 'info' });
+                })
+                .catch(() => setToast({ message: 'Could not load that job from your tracker.', type: 'error' }));
         }
 
         // Check for passed JD from Tracker
@@ -242,7 +262,8 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 projectedScore,
                 coverLetter,
                 resumeText,
-                jdUrl
+                jdUrl,
+                linkedApplicationId
             };
             localStorage.setItem(TEMP_STATE_KEY, JSON.stringify(stateToSave));
             setToast({ message: "Please login to save. Redirecting...", type: 'info' });
@@ -280,7 +301,8 @@ export const useResumeAnalysis = ({ isAuthenticated, usageCount, setUsageCount }
                 initial_score: initialScore,
                 projected_score: projectedScore,
                 job_link: jdUrl || undefined,
-                cover_letter: coverLetter || undefined
+                cover_letter: coverLetter || undefined,
+                application_id: linkedApplicationId ?? undefined
             }, token);
 
             if (data.id) {

@@ -7,7 +7,8 @@ import os
 from database import get_session
 from models import Application, TimelineEvent, User
 from dependencies import get_current_user
-from schemas import CoverLetterUpdate
+from schemas import CoverLetterUpdate, CaptureJobRequest
+from urllib.parse import urlsplit, urlunsplit, parse_qs, urlencode
 from scraper import fetch_job_description, extract_job_metadata
 
 router = APIRouter(tags=["applications"])
@@ -167,4 +168,115 @@ async def update_cover_letter(
     session.add(app)
     await session.commit()
     await session.refresh(app)
+    return app
+
+
+def normalize_job_link(url: str) -> str:
+    """Canonical form of a job URL so the same posting isn't saved twice.
+
+    Drops tracking parameters and fragments, but keeps the parameters that
+    identify a job (LinkedIn uses ?currentJobId=..., some boards use ?gh_jid=...).
+    """
+    if not url:
+        return ""
+    try:
+        parts = urlsplit(url.strip())
+    except ValueError:
+        return url.strip()
+    # LinkedIn shows the same job as /jobs/view/<id> or ?currentJobId=<id>
+    if "linkedin.com" in parts.netloc.lower():
+        params = {k.lower(): v for k, v in parse_qs(parts.query).items()}
+        if "currentjobid" in params:
+            return f"https://www.linkedin.com/jobs/view/{params['currentjobid'][0]}"
+        import re as _re
+        m = _re.search(r"/jobs/view/(?:[^/]*-)?(\d+)", parts.path)
+        if m:
+            return f"https://www.linkedin.com/jobs/view/{m.group(1)}"
+    keep = {"currentjobid", "gh_jid", "jobid", "job_id", "jk", "id", "lever-source"}
+    query = {k: v for k, v in parse_qs(parts.query).items() if k.lower() in keep and k.lower() != "lever-source"}
+    path = parts.path.rstrip("/")
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, urlencode(query, doseq=True), ""))
+
+
+@router.get("/api/applications/lookup")
+async def lookup_job(
+    url: str,
+    session: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user)
+):
+    """Is this job posting already in the tracker? Used by the extension popup."""
+    link = normalize_job_link(url)
+    if not link:
+        return {"application": None}
+    result = await session.exec(select(Application).where(
+        Application.user_id == current_user.id,
+        Application.job_link == link,
+    ))
+    return {"application": result.first()}
+
+
+@router.post("/api/applications/capture")
+async def capture_job(
+    req: CaptureJobRequest,
+    session: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user)
+):
+    """Save a job captured by the browser extension. Returns the existing entry if the
+    same posting was already saved, so nothing is duplicated."""
+    link = normalize_job_link(req.job_link or "")
+    if link:
+        result = await session.exec(select(Application).where(
+            Application.user_id == current_user.id,
+            Application.job_link == link,
+        ))
+        existing = result.first()
+        if existing:
+            changed = False
+            # Fill in anything that was missing before
+            if req.job_description and not existing.job_description:
+                existing.job_description = req.job_description
+                changed = True
+            if req.company_name and existing.company_name in ("", "Unknown"):
+                existing.company_name = req.company_name
+                changed = True
+            if req.job_role and existing.job_role in ("", "Unknown"):
+                existing.job_role = req.job_role
+                changed = True
+            if changed:
+                session.add(existing)
+                await session.commit()
+                await session.refresh(existing)
+            return {"application": existing, "created": False}
+
+    company, role = (req.company_name or "").strip(), (req.job_role or "").strip()
+    if (not company or not role) and req.job_description:
+        meta = await run_in_threadpool(extract_job_metadata, req.job_description)
+        company = company or meta.get("company", "")
+        role = role or meta.get("role", "")
+
+    app = Application(
+        user_id=current_user.id,
+        company_name=company or "Unknown",
+        job_role=role or "Unknown",
+        job_link=link or None,
+        status=req.status or "Saved",
+        job_description=req.job_description or None,
+    )
+    session.add(app)
+    await session.commit()
+    await session.refresh(app)
+    session.add(TimelineEvent(application_id=app.id, title="Saved", description=f"Captured from {req.source or 'extension'}"))
+    await session.commit()
+    return {"application": app, "created": True}
+
+
+@router.get("/applications/{application_id}", response_model=Application)
+async def get_application(
+    application_id: int,
+    session: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user)
+):
+    app = await session.get(Application, application_id)
+    if not app or app.user_id != current_user.id:
+        raise HTTPException(status_code=404, detail="Application not found")
     return app

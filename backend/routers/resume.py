@@ -218,7 +218,34 @@ async def save_resume(
     
     # Auto-create application if company/role provided
     application_id = None
-    if req.company_name and req.job_role:
+    existing_app = None
+    if req.application_id:
+        existing_app = await session.get(Application, req.application_id)
+        if not existing_app or existing_app.user_id != current_user.id:
+            existing_app = None
+    if existing_app:
+        # Tailoring a job captured earlier (e.g. by the extension): update that entry
+        existing_app.saved_resume_id = saved_resume.id
+        existing_app.resume_path = saved_path if os.path.exists(saved_path) else existing_app.resume_path
+        if req.cover_letter:
+            existing_app.cover_letter = req.cover_letter
+        if req.company_name:
+            existing_app.company_name = req.company_name
+        if req.job_role:
+            existing_app.job_role = req.job_role
+        if req.job_description and not existing_app.job_description:
+            existing_app.job_description = req.job_description
+        if existing_app.status in ("Saved", "Started"):
+            existing_app.status = "Ready to Apply"
+        session.add(existing_app)
+        session.add(TimelineEvent(
+            application_id=existing_app.id,
+            title="Prepared",
+            description="Tailored resume" + (" and cover letter" if req.cover_letter else "") + " ready",
+        ))
+        await session.commit()
+        application_id = existing_app.id
+    elif req.company_name and req.job_role:
         new_app = Application(
             user_id=current_user.id,
             company_name=req.company_name,

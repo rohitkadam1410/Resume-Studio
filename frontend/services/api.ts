@@ -1,4 +1,4 @@
-import { ProfileResponse, MasterProfile, AnalyzeResponse, GenerateResponse, JdResponse, ResumeSaveData, UsageResponse, SectionAnalysis } from '../types';
+import { TrackerApplication, ProfileResponse, MasterProfile, AnalyzeResponse, GenerateResponse, JdResponse, ResumeSaveData, UsageResponse, SectionAnalysis } from '../types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -118,6 +118,12 @@ export const api = {
         return res.json();
     }
 ,
+
+    getApplication: async (id: number, token: string): Promise<TrackerApplication> => {
+        const res = await fetch(`${API_BASE_URL}/applications/${id}`, { headers: getHeaders(token) });
+        if (!res.ok) throw new Error('Application not found');
+        return res.json();
+    },
 
     getProfile: async (token: string): Promise<ProfileResponse> => {
         const res = await fetch(`${API_BASE_URL}/api/profile`, { headers: getHeaders(token) });

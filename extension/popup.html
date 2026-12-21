@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Resume Studio</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">R</span> Resume Studio</div>
+    <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+  </header>
+
+  <!-- Settings -->
+  <section id="settingsView" hidden>
+    <h2>Settings</h2>
+    <label>Backend URL<input id="apiUrl" type="url" placeholder="http://localhost:8000" /></label>
+    <label>App URL<input id="appUrl" type="url" placeholder="http://localhost:3000" /></label>
+    <div class="row">
+      <button id="saveSettings" class="primary">Save</button>
+      <button id="logoutBtn" class="ghost">Log out</button>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="loginView" hidden>
+    <h2>Log in</h2>
+    <p class="muted">Use your Resume Studio account.</p>
+    <form id="loginForm">
+      <label>Email<input id="email" type="email" required autocomplete="username" /></label>
+      <label>Password<input id="password" type="password" required autocomplete="current-password" /></label>
+      <button type="submit" class="primary full">Log in</button>
+    </form>
+  </section>
+
+  <!-- Job -->
+  <section id="jobView" hidden>
+    <div id="savedBadge" class="badge" hidden></div>
+    <label>Role<input id="role" type="text" placeholder="e.g. ML Intern" /></label>
+    <label>Company<input id="company" type="text" placeholder="e.g. Acme" /></label>
+    <label>Job description <span id="descMeta" class="muted small"></span>
+      <textarea id="description" rows="6" placeholder="No description found. Highlight the description on the page and reopen this popup, or paste it here."></textarea>
+    </label>
+    <div class="actions">
+      <button id="saveBtn" class="primary full">Save to tracker</button>
+      <div class="row">
+        <button id="tailorBtn" class="secondary">Tailor resume ↗</button>
+        <button id="appliedBtn" class="secondary">Mark applied</button>
+      </div>
+    </div>
+    <p class="muted small tip">Tip: if the description looks wrong, highlight it on the page and reopen this popup.</p>
+  </section>
+
+  <div id="message" class="message" hidden></div>
+  <script src="popup.js"></script>
+</body>
+</html>

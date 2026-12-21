@@ -23,7 +23,7 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
     const [newComment, setNewComment] = useState('');
     const router = useRouter();
 
-    const statusOptions = ['Started', 'Ready to Apply', 'Applied', 'Interview', 'Offered', 'Rejected'];
+    const statusOptions = ['Saved', 'Started', 'Ready to Apply', 'Applied', 'Interview', 'Offered', 'Rejected'];
 
     useEffect(() => {
         const token = localStorage.getItem('auth_token');
@@ -102,8 +102,8 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
 
     const handleTailor = (app: Application) => {
         if (app.job_description) {
-            localStorage.setItem('tailor_jd', app.job_description);
-            router.push('/');
+            // Tailoring from the tracker updates this same entry instead of creating a new one
+            router.push(`/?application_id=${app.id}`);
         } else {
             alert("No Job Description available for this application.");
         }
@@ -198,7 +198,8 @@ export default function ApplicationList({ refreshTrigger }: { refreshTrigger: nu
                                         value={app.status}
                                         onChange={(e) => handleStatusChange(app, e.target.value)}
                                         className={`px-3 py-1.5 text-xs font-semibold rounded-full border-2 cursor-pointer transition-colors
-                                            ${app.status === 'Ready to Apply' ? 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100' :
+                                            ${app.status === 'Saved' ? 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' :
+                                            app.status === 'Ready to Apply' ? 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100' :
                                             app.status === 'Started' ? 'bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100' :
                                                 app.status === 'Applied' ? 'bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100' :
                                                     app.status === 'Interview' ? 'bg-yellow-50 text-yellow-800 border-yellow-200 hover:bg-yellow-100' :
