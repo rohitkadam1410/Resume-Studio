@@ -1,4 +1,4 @@
-import openai
+from llm import complete_json, model_name
 import os
 import json
 import shutil
@@ -14,10 +14,6 @@ logger = logging.getLogger(__name__)
 MLFLOW_DB_PATH = "sqlite:///mlflow.db"
 mlflow.set_tracking_uri(MLFLOW_DB_PATH)
 mlflow.set_experiment("Resume Tailor Analysis")
-
-# Ensure API key is set
-# Ensure API key is set
-# openai.api_key = os.environ.get("OPENAI_API_KEY")
 
 from pydantic import BaseModel
 
@@ -265,29 +261,22 @@ def analyze_gaps(docx_path: str, job_description: str, pdf_path: str = None) -> 
     if not resume_text.strip():
         logger.warning("Extracted text is empty.")
     
-    client = openai.OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-
     prompt = ANALYZE_GAPS_PROMPT_TEMPLATE.format(
         job_description=job_description,
         resume_text=resume_text
     )
     
     with mlflow.start_run(run_name="analyze_gaps"):
-        mlflow.log_param("model", "gpt-4o")
+        mlflow.log_param("model", model_name())
         # Store prompt in DB via Tags (limit 5000 chars)
         mlflow.set_tag("prompt_template", ANALYZE_GAPS_PROMPT_TEMPLATE[:5000])
         mlflow.log_param("jd_length", len(job_description))
         mlflow.log_param("resume_length", len(resume_text))
         
-        response = client.chat.completions.create(
-            model="gpt-4o",
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.2,
-            response_format={ "type": "json_object" }
-        )
+        content = complete_json(prompt, temperature=0.2)
         
         try:
-            result = json.loads(response.choices[0].message.content)
+            result = json.loads(content)
             # Ensure extracted metadata exists
             result.setdefault("company_name", "Unknown Company")
             result.setdefault("job_title", "Unknown Role")
@@ -334,8 +323,6 @@ def analyze_gaps(docx_path: str, job_description: str, pdf_path: str = None) -> 
         return result
 
 def calculate_scores(resume_text: str, job_description: str, changes_summary: str) -> Dict:
-    client = openai.OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-    
     prompt = CALCULATE_SCORES_PROMPT_TEMPLATE.format(
         job_description=job_description[:2000], # Truncated in original too, keeping consistent but cleaner
         resume_text=resume_text[:3000],
@@ -358,13 +345,7 @@ def calculate_scores(resume_text: str, job_description: str, changes_summary: st
         mlflow.set_tag("scoring_prompt_template", CALCULATE_SCORES_PROMPT_TEMPLATE[:5000])
 
     try:
-        response = client.chat.completions.create(
-            model="gpt-4o",
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.1,
-            response_format={ "type": "json_object" }
-        )
-        return json.loads(response.choices[0].message.content)
+        return json.loads(complete_json(prompt, temperature=0.1))
     except Exception as e:
         logger.error(f"Error in calculate_scores: {e}")
         return {"initial_score": 0, "projected_score": 0}

@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 from urllib.parse import urlencode
 
-import openai
+from llm import complete_json
 import requests
 from cryptography.fernet import Fernet, InvalidToken
 
@@ -196,16 +196,10 @@ def get_message(access_token: str, message_id: str) -> Dict:
 # ---------- classification & matching ----------
 
 def classify_email(email: Dict) -> Dict:
-    client = openai.OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
     prompt = CLASSIFY_JOB_EMAIL_PROMPT.format(sender=email["sender"], subject=email["subject"], body=email["body"][:4000])
     try:
-        resp = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0,
-            response_format={"type": "json_object"},
-        )
-        data = json.loads(resp.choices[0].message.content)
+        content = complete_json(prompt, temperature=0, model="gpt-4o-mini")
+        data = json.loads(content)
     except Exception as e:
         logger.error(f"Email classification failed: {e}")
         return {"category": "other", "company": "", "role": "", "summary": ""}

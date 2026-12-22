@@ -53,7 +53,9 @@ pip install -r requirements.txt
 ```
 
 **Environment Variables:**
-Copy `.env.example` to `.env` in the repo root and fill in your OpenAI API key and a `SECRET_KEY`:
+Copy `.env.example` to `.env` in the repo root and fill in a `SECRET_KEY` and either Azure OpenAI or OpenAI credentials.
+
+For Azure OpenAI, set `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY` and `AZURE_OPENAI_DEPLOYMENT` (your deployment name). For OpenAI:
 ```
 OPENAI_API_KEY=sk-your-api-key-here
 ```

@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 import re
 import os
 import json
-import openai
+from llm import complete_json, model_name
 import mlflow
 import logging
 from prompts import EXTRACT_JOB_METADATA_PROMPT
@@ -88,8 +88,6 @@ def extract_job_metadata(text: str) -> dict:
         if len(text) < 50:
              return {"company": "", "role": ""}
 
-        client = openai.OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-        
         prompt = EXTRACT_JOB_METADATA_PROMPT.format(text=text[:2000])
         
         # Setup MLflow for this specific task
@@ -97,18 +95,11 @@ def extract_job_metadata(text: str) -> dict:
         mlflow.set_experiment(SCRAPER_EXPERIMENT_NAME)
         
         with mlflow.start_run(run_name="extract_metadata"):
-            mlflow.log_param("model", "gpt-4o")
+            mlflow.log_param("model", model_name())
             mlflow.set_tag("prompt_template", EXTRACT_JOB_METADATA_PROMPT[:5000])
             mlflow.log_param("text_length", len(text))
             
-            response = client.chat.completions.create(
-                model="gpt-4o",
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0,
-                response_format={ "type": "json_object" }
-            )
-            
-            content = response.choices[0].message.content
+            content = complete_json(prompt, temperature=0)
             mlflow.log_text(content, "llm_response.json")
             
             data = json.loads(content)

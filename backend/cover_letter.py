@@ -1,9 +1,7 @@
 import json
 import logging
-import os
 
-import openai
-
+from llm import complete_json
 from prompts import COVER_LETTER_PROMPT_TEMPLATE
 
 logger = logging.getLogger(__name__)
@@ -47,15 +45,9 @@ def generate_cover_letter(
         ),
     )
 
-    client = openai.OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-    response = client.chat.completions.create(
-        model="gpt-4o",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.5,
-        response_format={"type": "json_object"},
-    )
+    content = complete_json(prompt, temperature=0.5)
     try:
-        return json.loads(response.choices[0].message.content).get("cover_letter", "").strip()
+        return json.loads(content).get("cover_letter", "").strip()
     except json.JSONDecodeError:
         logger.error("Cover letter response was not valid JSON")
         return ""
